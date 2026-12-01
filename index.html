@@ -1,68 +1,91 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Priyansh Mani Tripathi</title>
-  <meta name="description" content="Priyansh Mani Tripathi — Fullstack Software Engineer in Gurugram, India. Building high-density web interfaces, financial desktop platforms, and resilient .NET systems." />
-  <meta property="og:title" content="Priyansh Mani Tripathi" />
-  <meta property="og:description" content="Fullstack Software Engineer · Gurugram, IN" />
+  <title>Priyansh Mani Tripathi — Fullstack Software Engineer</title>
+  <meta name="description" content="Priyansh Mani Tripathi — Fullstack Software Engineer based in Gurugram, India. Architecting financial desktop workspaces, high-throughput .NET backends, and high-craft web interfaces." />
+  <meta property="og:title" content="Priyansh Mani Tripathi — Fullstack Software Engineer" />
+  <meta property="og:description" content="Engineering resilient systems & high-craft web interfaces. React, TypeScript, C# .NET, OpenFin, FDC3, AG Grid." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://priyanshtripathi.tech" />
 
-  <!-- Typography: Inter (UI/Body), Newsreader (Editorial Italic), JetBrains Mono (Metadata/Clock) -->
+  <!-- Google Fonts: Space Grotesk (Display), Inter (Body), JetBrains Mono (Telemetry) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Apply saved or system theme before first paint to avoid flicker -->
+  <!-- Prevent theme flash before first paint -->
   <script>
     (function () {
       try {
-        var saved = localStorage.getItem('priyansh_theme');
-        if (saved === 'dark' || saved === 'light') {
+        var saved = localStorage.getItem('pt_atelier_theme');
+        if (saved === 'light' || saved === 'dark') {
           document.documentElement.setAttribute('data-theme', saved);
-        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-          document.documentElement.setAttribute('data-theme', 'dark');
-        } else {
-          document.documentElement.setAttribute('data-theme', 'light');
         }
-      } catch (e) {
-        document.documentElement.setAttribute('data-theme', 'light');
-      }
+      } catch (e) {}
     })();
   </script>
 
   <style>
     /* =========================================================================
-     * 1. DESIGN TOKENS — Editorial Warm-Light Default & Matte-Dark Mode
+     * 1. DESIGN TOKENS — CARBON ATELIER (DARK) & DRAFTING PAPER (LIGHT)
      * ========================================================================= */
-    :root {
-      --bg: #FCFBF9;
-      --ink: #141413;
-      --muted: #686662;
-      --tertiary: #9B9892;
-      --hairline: rgba(20, 20, 19, 0.09);
-      --surface-hover: #F3F1EC;
-      --drawer-bg: #FCFBF9;
-      --backdrop: rgba(20, 20, 19, 0.24);
-      --code-bg: #F3F1EC;
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    :root,
+    [data-theme="dark"] {
+      --bg: #090A0C;
+      --surface: #111317;
+      --surface-2: #161920;
+      --surface-hover: #1B1F28;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --guide: rgba(255, 255, 255, 0.045);
+      --ink: #F4F3EF;
+      --muted: #91969F;
+      --dim: #5C626D;
+      --accent: #FF4D1A;
+      --accent-hover: #E63E0E;
+      --accent-soft: rgba(255, 77, 26, 0.14);
+      --accent-ink: #FFFFFF;
+      --green: #22C55E;
+      --green-soft: rgba(34, 197, 94, 0.16);
+      --blue: #3B82F6;
+      --backdrop: rgba(4, 5, 7, 0.74);
+      --nav-bg: rgba(9, 10, 12, 0.88);
+      --shadow-drawer: -24px 0 64px rgba(0, 0, 0, 0.55);
     }
 
-    [data-theme="dark"] {
-      --bg: #0E0E0D;
-      --ink: #EAEAE6;
-      --muted: #8A8882;
-      --tertiary: #5E5D58;
-      --hairline: rgba(255, 255, 255, 0.09);
-      --surface-hover: #181816;
-      --drawer-bg: #111110;
-      --backdrop: rgba(0, 0, 0, 0.56);
-      --code-bg: #181816;
+    [data-theme="light"] {
+      --bg: #F4F3EF;
+      --surface: #FAF9F6;
+      --surface-2: #EAE7DF;
+      --surface-hover: #E2DED4;
+      --border: rgba(17, 18, 20, 0.12);
+      --border-strong: rgba(17, 18, 20, 0.24);
+      --guide: rgba(17, 18, 20, 0.055);
+      --ink: #111214;
+      --muted: #565B64;
+      --dim: #7A7F88;
+      --accent: #FF4D1A;
+      --accent-hover: #DC3B0C;
+      --accent-soft: rgba(255, 77, 26, 0.11);
+      --accent-ink: #FFFFFF;
+      --green: #15803D;
+      --green-soft: rgba(21, 128, 61, 0.14);
+      --blue: #2563EB;
+      --backdrop: rgba(17, 18, 20, 0.45);
+      --nav-bg: rgba(244, 243, 239, 0.9);
+      --shadow-drawer: -24px 0 64px rgba(17, 18, 20, 0.18);
+    }
+
+    :root {
+      --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --radius-sm: 4px;
+      --radius-md: 6px;
+      --nav-h: 58px;
     }
 
     /* =========================================================================
@@ -77,13 +100,12 @@
     html {
       background-color: var(--bg);
       color: var(--ink);
-      font-family: var(--font-sans);
+      font-family: var(--font-body);
       font-size: 15px;
-      line-height: 1.68;
+      line-height: 1.6;
+      scroll-behavior: smooth;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
-      text-rendering: optimizeLegibility;
-      scroll-behavior: smooth;
     }
 
     body {
@@ -91,12 +113,12 @@
       color: var(--ink);
       min-height: 100vh;
       overflow-x: hidden;
-      transition: background-color 180ms ease, color 180ms ease;
+      transition: background-color 200ms ease, color 200ms ease;
     }
 
     ::selection {
-      background-color: var(--ink);
-      color: var(--bg);
+      background-color: var(--accent);
+      color: #FFFFFF;
     }
 
     a {
@@ -104,28 +126,25 @@
       text-decoration: none;
     }
 
-    button {
+    button, input, textarea, select {
       font: inherit;
       color: inherit;
       background: none;
       border: none;
+    }
+
+    button {
       cursor: pointer;
     }
 
-    button:focus-visible,
-    a:focus-visible,
-    [tabindex="0"]:focus-visible {
-      outline: 1.5px solid var(--ink);
-      outline-offset: 3px;
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
       border-radius: 3px;
     }
 
-    .editorial-italic {
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-weight: 400;
-      font-size: 1.07em;
-      letter-spacing: -0.005em;
+    [hidden] {
+      display: none !important;
     }
 
     .mono {
@@ -134,1156 +153,3047 @@
     }
 
     /* =========================================================================
-     * 3. PAGE SHELL & STAGGERED ENTRANCE
+     * 3. ARCHITECTURAL SHELL & BLUEPRINT GUIDE LINES
      * ========================================================================= */
-    .page {
-      width: 100%;
-      max-width: 660px;
-      margin: 0 auto;
-      padding: 96px 24px 120px;
-    }
-
-    @media (max-width: 640px) {
-      .page {
-        padding: 56px 20px 88px;
-      }
-    }
-
-    .stagger {
-      opacity: 0;
-      transform: translateY(4px);
-      animation: fadeUp 520ms var(--ease-out) forwards;
-    }
-
-    .stagger-1 { animation-delay: 0ms; }
-    .stagger-2 { animation-delay: 60ms; }
-    .stagger-3 { animation-delay: 120ms; }
-    .stagger-4 { animation-delay: 180ms; }
-    .stagger-5 { animation-delay: 240ms; }
-    .stagger-6 { animation-delay: 300ms; }
-    .stagger-7 { animation-delay: 360ms; }
-
-    @keyframes fadeUp {
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .stagger {
-        opacity: 1;
-        transform: none;
-        animation: none;
-      }
-      * {
-        transition-duration: 0.01ms !important;
-      }
-    }
-
-    /* =========================================================================
-     * 4. TOP HEADER
-     * ========================================================================= */
-    .site-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 44px;
-    }
-
-    .identity-name {
-      font-size: 16px;
-      font-weight: 600;
-      letter-spacing: -0.015em;
-      line-height: 1.35;
-      color: var(--ink);
-    }
-
-    .identity-meta {
-      font-size: 14px;
-      color: var(--muted);
-      line-height: 1.45;
-      margin-top: 2px;
-    }
-
-    .header-controls {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-shrink: 0;
-      padding-top: 2px;
-    }
-
-    .ist-clock {
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-      font-size: 12px;
-      color: var(--tertiary);
-      letter-spacing: 0.01em;
-    }
-
-    .theme-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 28px;
-      height: 28px;
-      border-radius: 6px;
-      color: var(--muted);
-      transition: color 160ms ease, background-color 160ms ease;
-    }
-
-    .theme-btn:hover {
-      color: var(--ink);
-      background-color: var(--surface-hover);
-    }
-
-    .theme-btn svg {
-      width: 16px;
-      height: 16px;
-      display: block;
-    }
-
-    .icon-sun { display: none; }
-    .icon-moon { display: block; }
-    [data-theme="dark"] .icon-sun { display: block; }
-    [data-theme="dark"] .icon-moon { display: none; }
-
-    /* =========================================================================
-     * 5. INTRO / BIO & INLINE LINKS
-     * ========================================================================= */
-    .bio {
-      margin-bottom: 64px;
-    }
-
-    .bio p {
-      color: var(--ink);
-      margin-bottom: 18px;
-    }
-
-    .bio p:last-of-type {
-      margin-bottom: 24px;
-    }
-
-    .links-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px 20px;
-      font-size: 14px;
-      color: var(--muted);
-    }
-
-    .quiet-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      color: var(--muted);
-      border-bottom: 1px solid transparent;
-      padding-bottom: 1px;
-      transition: color 160ms ease, border-color 160ms ease;
-    }
-
-    .quiet-link:hover {
-      color: var(--ink);
-      border-bottom-color: var(--hairline);
-    }
-
-    .quiet-link .arrow {
-      font-size: 12px;
-      color: var(--tertiary);
-      transition: transform 160ms ease, color 160ms ease;
-    }
-
-    .quiet-link:hover .arrow {
-      color: var(--ink);
-      transform: translate(1px, -1px);
-    }
-
-    .email-copy-btn {
-      display: inline-flex;
-      align-items: center;
-      color: var(--muted);
-      border-bottom: 1px solid transparent;
-      padding-bottom: 1px;
-      transition: color 160ms ease, border-color 160ms ease;
-    }
-
-    .email-copy-btn:hover {
-      color: var(--ink);
-      border-bottom-color: var(--hairline);
-    }
-
-    .email-copy-btn.is-copied {
-      color: var(--ink);
-    }
-
-    /* =========================================================================
-     * 6. SECTION HEADINGS
-     * ========================================================================= */
-    .section {
-      margin-bottom: 64px;
-    }
-
-    .section-label {
-      font-size: 12px;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      margin-bottom: 18px;
-    }
-
-    /* =========================================================================
-     * 7. SELECTED WORK — SIBLING-DIMMING & SMOOTH ACCORDION ROWS
-     * ========================================================================= */
-    .work-list {
-      border-top: 1px solid var(--hairline);
-    }
-
-    /* Signature sibling-dimming interaction */
-    .dim-group:hover .dim-item:not(:hover) {
-      opacity: 0.42;
-    }
-
-    .work-item {
-      border-bottom: 1px solid var(--hairline);
-      transition: opacity 200ms ease, background-color 180ms ease;
-    }
-
-    .work-trigger {
-      width: 100%;
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 15px 8px;
-      margin: 0 -8px;
-      width: calc(100% + 16px);
-      border-radius: 6px;
-      text-align: left;
-      transition: background-color 160ms ease;
-    }
-
-    .work-trigger:hover {
-      background-color: var(--surface-hover);
-    }
-
-    .work-main {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      min-width: 0;
-    }
-
-    .work-title {
-      font-size: 15px;
-      font-weight: 500;
-      color: var(--ink);
-      letter-spacing: -0.01em;
-    }
-
-    .work-desc {
-      font-size: 14px;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-
-    .work-right {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-shrink: 0;
-    }
-
-    .work-year {
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-      font-size: 12px;
-      color: var(--tertiary);
-    }
-
-    /* Rotating hairline + indicator */
-    .plus-icon {
+    .blueprint-shell {
       position: relative;
+      max-width: 1280px;
+      margin: 0 auto;
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      background-image:
+        linear-gradient(to right, transparent calc(33.333% - 0.5px), var(--guide) calc(33.333% - 0.5px), var(--guide) calc(33.333% + 0.5px), transparent calc(33.333% + 0.5px)),
+        linear-gradient(to right, transparent calc(66.666% - 0.5px), var(--guide) calc(66.666% - 0.5px), var(--guide) calc(66.666% + 0.5px), transparent calc(66.666% + 0.5px));
+    }
+
+    @media (max-width: 1280px) {
+      .blueprint-shell {
+        border-left: none;
+        border-right: none;
+      }
+    }
+
+    .section-block {
+      position: relative;
+      padding: 80px 40px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (max-width: 900px) {
+      .section-block { padding: 60px 24px; }
+    }
+
+    @media (max-width: 520px) {
+      .section-block { padding: 48px 16px; }
+    }
+
+    /* Architectural + Crosshairs at section intersections */
+    .crosshair-tl,
+    .crosshair-tr {
+      position: absolute;
+      top: -6px;
       width: 11px;
       height: 11px;
-      flex-shrink: 0;
-      color: var(--tertiary);
-      transition: transform 240ms var(--ease-out), color 160ms ease;
+      pointer-events: none;
+      z-index: 3;
     }
 
-    .plus-icon::before,
-    .plus-icon::after {
+    .crosshair-tl { left: -6px; }
+    .crosshair-tr { right: -6px; }
+
+    .crosshair-tl::before,
+    .crosshair-tl::after,
+    .crosshair-tr::before,
+    .crosshair-tr::after {
       content: '';
       position: absolute;
-      background-color: currentColor;
-      border-radius: 1px;
+      background-color: var(--border-strong);
     }
 
-    .plus-icon::before {
+    .crosshair-tl::before,
+    .crosshair-tr::before {
       top: 5px;
       left: 0;
       width: 11px;
       height: 1px;
     }
 
-    .plus-icon::after {
+    .crosshair-tl::after,
+    .crosshair-tr::after {
       top: 0;
       left: 5px;
       width: 1px;
       height: 11px;
     }
 
-    .work-item.is-open .plus-icon {
-      transform: rotate(45deg);
-      color: var(--ink);
+    @media (max-width: 1280px) {
+      .crosshair-tl, .crosshair-tr { display: none; }
     }
 
-    /* Smooth CSS grid-template-rows accordion */
-    .work-panel {
-      display: grid;
-      grid-template-rows: 0fr;
-      transition: grid-template-rows 260ms var(--ease-out);
-    }
-
-    .work-item.is-open .work-panel {
-      grid-template-rows: 1fr;
-    }
-
-    .work-panel-inner {
-      overflow: hidden;
-    }
-
-    .work-details {
-      padding: 2px 0 20px;
-      font-size: 14px;
-      color: var(--muted);
-      line-height: 1.65;
-    }
-
-    .work-details p {
-      margin-bottom: 12px;
-    }
-
-    .work-meta-line {
+    .section-head {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
+      align-items: flex-end;
       justify-content: space-between;
-      gap: 10px 16px;
-      padding-top: 4px;
+      gap: 20px;
+      margin-bottom: 36px;
     }
 
-    .work-tech {
+    .section-eyebrow {
       font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--tertiary);
-    }
-
-    .work-ext-link {
-      font-size: 13px;
+      font-size: 11px;
       font-weight: 500;
-      color: var(--ink);
-      border-bottom: 1px solid var(--hairline);
-      padding-bottom: 1px;
-      transition: border-color 160ms ease;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
-    .work-ext-link:hover {
-      border-bottom-color: var(--ink);
+    .section-eyebrow::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background-color: var(--accent);
+      border-radius: 1px;
+      display: inline-block;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3.5vw, 40px);
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      line-height: 1.08;
+      color: var(--ink);
+    }
+
+    .section-sub {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 440px;
     }
 
     /* =========================================================================
-     * 8. EXPERIENCE — CHRONOLOGICAL LEDGER
+     * 4. PRECISION TOP BAR (STICKY)
      * ========================================================================= */
-    .ledger {
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: var(--nav-h);
+      background-color: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .top-bar-inner {
+      max-width: 1280px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 40px;
       display: flex;
-      flex-direction: column;
-      gap: 32px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
     }
 
-    .ledger-row {
-      display: grid;
-      grid-template-columns: 116px 1fr;
-      gap: 20px;
-      align-items: baseline;
+    @media (max-width: 1280px) {
+      .top-bar-inner { border-left: none; border-right: none; }
+    }
+    @media (max-width: 900px) {
+      .top-bar-inner { padding: 0 24px; }
+    }
+    @media (max-width: 520px) {
+      .top-bar-inner { padding: 0 16px; }
     }
 
-    @media (max-width: 560px) {
-      .ledger-row {
-        grid-template-columns: 1fr;
-        gap: 6px;
-      }
-    }
-
-    .ledger-date {
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
       font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
       font-size: 12.5px;
-      color: var(--tertiary);
-    }
-
-    .ledger-role {
-      font-size: 15px;
       font-weight: 500;
-      color: var(--ink);
       letter-spacing: -0.01em;
     }
 
-    .ledger-org {
-      font-size: 14px;
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px 6px;
+      background-color: var(--ink);
+      color: var(--bg);
+      font-weight: 600;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      border-radius: 3px;
+    }
+
+    .brand-domain { color: var(--ink); }
+
+    @media (max-width: 520px) {
+      .brand-domain { display: none; }
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    @media (max-width: 1024px) {
+      .nav-links { display: none; }
+    }
+
+    .nav-item {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
       color: var(--muted);
-      margin-top: 1px;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      transition: color 160ms ease, background-color 160ms ease;
+    }
+
+    .nav-item span {
+      color: var(--dim);
+      margin-right: 4px;
+    }
+
+    .nav-item:hover {
+      color: var(--ink);
+      background-color: var(--surface);
+    }
+
+    .nav-item.is-active {
+      color: var(--ink);
+      background-color: var(--surface);
+      box-shadow: inset 0 -2px 0 var(--accent);
+    }
+
+    .nav-item.is-active span { color: var(--accent); }
+
+    .top-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-resume-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 30px;
+      padding: 0 10px;
+      background-color: var(--accent);
+      color: var(--accent-ink);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      transition: background-color 150ms ease, transform 150ms ease;
+    }
+
+    .nav-resume-btn:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .telemetry-clock {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      padding: 5px 10px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .clock-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--green);
+    }
+
+    @media (max-width: 680px) {
+      .clock-city { display: none; }
+    }
+
+    @media (max-width: 440px) {
+      .telemetry-clock { display: none; }
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 30px;
+      padding: 0 10px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink);
+      transition: border-color 160ms ease, background-color 160ms ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--border-strong);
+      background-color: var(--surface-hover);
+    }
+
+    .theme-toggle svg { width: 13px; height: 13px; }
+    .icon-sun { display: block; }
+    .icon-moon { display: none; }
+    [data-theme="light"] .icon-sun { display: none; }
+    [data-theme="light"] .icon-moon { display: block; }
+
+    /* =========================================================================
+     * 5. ASYMMETRIC MONUMENTAL HERO
+     * ========================================================================= */
+    .hero-section {
+      padding: 56px 40px 64px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (max-width: 900px) {
+      .hero-section { padding: 40px 24px 48px; }
+    }
+    @media (max-width: 520px) {
+      .hero-section { padding: 32px 16px 40px; }
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr);
+      gap: 40px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 1024px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 36px; }
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      align-self: flex-start;
+      padding: 6px 12px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--accent);
+    }
+
+    .hero-headline {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 4.8vw, 60px);
+      font-weight: 600;
+      line-height: 1.04;
+      letter-spacing: -0.045em;
+      color: var(--ink);
+      margin-bottom: 22px;
+    }
+
+    .hero-headline .accent-word {
+      color: var(--accent);
+    }
+
+    .hero-bio {
+      font-size: 15.5px;
+      line-height: 1.65;
+      color: var(--muted);
+      max-width: 560px;
+      margin-bottom: 28px;
+    }
+
+    .hero-bio strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+
+    /* PRIMARY MAIN CTA — SWISS SIGNAL VERMILION */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      height: 46px;
+      padding: 0 20px;
+      background-color: var(--accent);
+      color: var(--accent-ink);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--accent);
+      transition: transform 150ms var(--ease), background-color 150ms ease, border-color 150ms ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-primary svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .btn-subtag {
+      font-size: 9.5px;
+      padding: 2px 5px;
+      border-radius: 2px;
+      background-color: rgba(255, 255, 255, 0.2);
+      color: #FFFFFF;
+      letter-spacing: 0.06em;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 46px;
+      padding: 0 16px;
+      background-color: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--surface-hover);
+      border-color: var(--ink);
+    }
+
+    .btn-secondary.is-copied {
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .telemetry-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    @media (max-width: 580px) {
+      .telemetry-strip { grid-template-columns: 1fr; }
+    }
+
+    .telemetry-cell {
+      padding: 14px 16px;
+      border-right: 1px solid var(--border);
+    }
+
+    .telemetry-cell:last-child { border-right: none; }
+
+    @media (max-width: 580px) {
+      .telemetry-cell { border-right: none; border-bottom: 1px solid var(--border); }
+      .telemetry-cell:last-child { border-bottom: none; }
+    }
+
+    .telemetry-val {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .telemetry-lbl {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-top: 3px;
+    }
+
+    /* =========================================================================
+     * 6. INTERACTIVE ENGINEERING LAB (HERO RIGHT COLUMN)
+     * ========================================================================= */
+    .lab-module {
+      display: flex;
+      flex-direction: column;
+      background-color: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      min-height: 468px;
+    }
+
+    .lab-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background-color: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+    }
+
+    .lab-title {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .lab-led {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--accent);
+    }
+
+    .lab-hw-id {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--dim);
+    }
+
+    .lab-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid var(--border);
+      background-color: var(--bg);
+    }
+
+    .lab-tab {
+      padding: 10px 8px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+      border-right: 1px solid var(--border);
+      transition: background-color 150ms ease, color 150ms ease;
+      text-align: center;
+    }
+
+    .lab-tab:last-child { border-right: none; }
+    .lab-tab:hover { color: var(--ink); background-color: var(--surface); }
+    .lab-tab.is-active {
+      color: var(--ink);
+      background-color: var(--surface);
+      box-shadow: inset 0 -2px 0 var(--accent);
+    }
+
+    .lab-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 14px;
+    }
+
+    .lab-pane {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .lab-pane.is-active { display: flex; }
+
+    /* Lab Tab 1: FDC3 Bus Simulator */
+    .fdc3-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .fdc3-hint {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    .channel-picker {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .ch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 3px;
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--muted);
+      background-color: var(--bg);
+      transition: border-color 150ms ease, color 150ms ease;
+    }
+
+    .ch-btn.is-active { color: var(--ink); border-color: var(--ink); }
+    .ch-swatch { width: 7px; height: 7px; border-radius: 50%; }
+
+    .fdc3-workspace {
+      display: grid;
+      grid-template-columns: 1fr 44px 1fr;
+      gap: 6px;
+      align-items: stretch;
+      flex: 1;
+    }
+
+    @media (max-width: 480px) {
+      .fdc3-workspace { grid-template-columns: 1fr; }
+      .fdc3-bus-svg { display: none; }
+    }
+
+    .micro-panel {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .micro-head {
+      padding: 6px 9px;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: var(--surface-2);
+    }
+
+    .micro-ch-pill {
+      width: 14px;
+      height: 5px;
+      border-radius: 2px;
+      background-color: var(--accent);
+      transition: background-color 180ms ease;
+    }
+
+    .ticker-list { display: flex; flex-direction: column; }
+
+    .ticker-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 9px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      transition: background-color 120ms ease;
+    }
+
+    .ticker-row:last-child { border-bottom: none; }
+    .ticker-row:hover { background-color: var(--surface-hover); }
+    .ticker-row.is-selected { background-color: var(--accent-soft); color: var(--ink); }
+    .ticker-sym { font-weight: 600; color: var(--ink); }
+    .ticker-px { color: var(--muted); }
+
+    .fdc3-bus-svg { width: 100%; height: 100%; min-height: 170px; }
+
+    .order-ticket-body {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      gap: 10px;
+      transition: background-color 220ms ease;
+    }
+
+    .order-ticket-body.is-flash { background-color: var(--accent-soft); }
+    .ot-symbol { font-family: var(--font-display); font-size: 20px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
+    .ot-name { font-family: var(--font-mono); font-size: 10px; color: var(--muted); }
+    .ot-prices { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .ot-box { padding: 7px; border: 1px solid var(--border); border-radius: 3px; background-color: var(--surface); }
+    .ot-box-lbl { font-family: var(--font-mono); font-size: 9px; color: var(--dim); text-transform: uppercase; }
+    .ot-box-val { font-family: var(--font-mono); font-size: 12px; font-weight: 600; margin-top: 2px; }
+    .ot-meta { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 10px; color: var(--muted); padding-top: 6px; border-top: 1px solid var(--border); }
+
+    .fdc3-log {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      line-height: 1.5;
+      color: var(--muted);
+      max-height: 54px;
+      overflow-y: auto;
+    }
+
+    .fdc3-log-line strong { color: var(--accent); font-weight: 500; }
+
+    /* Lab Tab 2: Live AG Grid Stream */
+    .grid-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .grid-metrics {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    .grid-metrics strong { color: var(--ink); }
+
+    .stream-btn {
+      padding: 4px 10px;
+      border-radius: 3px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink);
+      transition: border-color 150ms ease, color 150ms ease;
+    }
+
+    .stream-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .live-table-wrap {
+      flex: 1;
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow-x: auto;
+    }
+
+    .live-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .live-table th {
+      text-align: left;
+      padding: 8px 9px;
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--muted);
+      background-color: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .live-table th:hover { color: var(--ink); }
+    .live-table th.num, .live-table td.num { text-align: right; }
+
+    .live-table td {
+      padding: 8px 9px;
+      border-bottom: 1px solid var(--border);
+      transition: background-color 240ms ease;
+    }
+
+    .live-table tr:last-child td { border-bottom: none; }
+    .cell-up { background-color: var(--green-soft); color: var(--green); }
+    .cell-down { background-color: var(--accent-soft); color: var(--accent); }
+    .delta-pos { color: var(--green); }
+    .delta-neg { color: var(--accent); }
+
+    /* Lab Tab 3: Vector Field Canvas */
+    .vector-wrap {
+      flex: 1;
+      position: relative;
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      min-height: 300px;
+    }
+
+    #vector-canvas { display: block; width: 100%; height: 100%; cursor: crosshair; }
+
+    .vector-hud {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      pointer-events: none;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    /* =========================================================================
+     * 7. SELECTED WORK — FILTERABLE 2-COLUMN ARCHITECTURAL GRID
+     * ========================================================================= */
+    .work-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    @media (max-width: 760px) {
+      .work-controls { align-items: flex-start; }
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      padding: 7px 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      transition: all 150ms ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .filter-btn.is-active {
+      background-color: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    .filter-status {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .work-grid { grid-template-columns: 1fr; }
+    }
+
+    .project-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 180ms ease, transform 220ms var(--ease), opacity 220ms ease;
+    }
+
+    .project-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .project-card.is-entering {
+      animation: cardReveal 260ms var(--ease) both;
+    }
+
+    @keyframes cardReveal {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .project-visual {
+      position: relative;
+      background-color: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 200px;
+      overflow: hidden;
+    }
+
+    .project-visual svg {
+      width: 100%;
+      height: auto;
+      max-height: 170px;
+      display: block;
+    }
+
+    .visual-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      padding: 3px 7px;
+      border-radius: 3px;
+    }
+
+    .project-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      gap: 18px;
+    }
+
+    .project-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
       margin-bottom: 10px;
     }
 
-    .ledger-bullets {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
+    .project-num { color: var(--accent); font-weight: 600; }
+
+    .project-title {
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.22;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .project-desc {
       font-size: 14px;
       color: var(--muted);
       line-height: 1.62;
     }
 
-    .ledger-bullets li {
-      position: relative;
-      padding-left: 14px;
-    }
-
-    .ledger-bullets li::before {
-      content: '–';
-      position: absolute;
-      left: 0;
-      color: var(--tertiary);
-    }
-
-    /* =========================================================================
-     * 9. ENGINEERING NOTES — SIBLING-DIMMING LIST
-     * ========================================================================= */
-    .notes-list {
-      border-top: 1px solid var(--hairline);
-    }
-
-    .note-row {
-      border-bottom: 1px solid var(--hairline);
-      transition: opacity 200ms ease;
-    }
-
-    .note-trigger {
-      width: calc(100% + 16px);
-      margin: 0 -8px;
-      padding: 13px 8px;
-      border-radius: 6px;
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 16px;
-      text-align: left;
-      transition: background-color 160ms ease;
-    }
-
-    .note-trigger:hover {
-      background-color: var(--surface-hover);
-    }
-
-    .note-title {
-      font-size: 14.5px;
-      color: var(--ink);
-      line-height: 1.45;
-    }
-
-    .note-date {
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-      font-size: 12px;
-      color: var(--tertiary);
-      flex-shrink: 0;
-    }
-
-    /* =========================================================================
-     * 10. STACK — SWISS DEFINITION TABLE
-     * ========================================================================= */
-    .stack-table {
-      border-top: 1px solid var(--hairline);
-    }
-
-    .stack-row {
-      display: grid;
-      grid-template-columns: 136px 1fr;
-      gap: 16px;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--hairline);
-      font-size: 14px;
-      align-items: baseline;
-    }
-
-    @media (max-width: 500px) {
-      .stack-row {
-        grid-template-columns: 1fr;
-        gap: 3px;
-      }
-    }
-
-    .stack-key {
-      color: var(--muted);
-    }
-
-    .stack-val {
-      color: var(--ink);
-    }
-
-    /* =========================================================================
-     * 11. MINIMAL FOOTER
-     * ========================================================================= */
-    .site-footer {
-      border-top: 1px solid var(--hairline);
-      padding-top: 24px;
+    .project-footer {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px 20px;
-      font-size: 13px;
-      color: var(--tertiary);
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
     }
 
-    .footer-links {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 6px; }
 
-    .footer-links a {
+    .tech-tag {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
       color: var(--muted);
-      transition: color 160ms ease;
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 3px;
     }
 
-    .footer-links a:hover {
+    .inspect-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
       color: var(--ink);
+      padding: 7px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background-color: var(--surface-2);
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+
+    .inspect-btn:hover {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
     }
 
     /* =========================================================================
-     * 12. SLIDE-OVER READING DRAWER (DESKTOP RIGHT / MOBILE BOTTOM SHEET)
+     * 8. INTERACTIVE ARCHITECTURE MATRIX (03 / STACK)
+     * ========================================================================= */
+    .matrix-layout {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .matrix-layout { grid-template-columns: 1fr; }
+    }
+
+    .matrix-layers {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background-color: var(--surface);
+    }
+
+    .layer-btn {
+      padding: 16px 18px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: background-color 150ms ease;
+      position: relative;
+    }
+
+    .layer-btn:last-child { border-bottom: none; }
+    .layer-btn:hover { background-color: var(--surface-hover); }
+    .layer-btn.is-active { background-color: var(--surface-2); }
+
+    .layer-btn.is-active::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background-color: var(--accent);
+    }
+
+    .layer-idx { font-family: var(--font-mono); font-size: 10.5px; color: var(--accent); letter-spacing: 0.06em; }
+    .layer-name { font-family: var(--font-display); font-size: 16px; font-weight: 600; color: var(--ink); }
+    .layer-summary { font-size: 12.5px; color: var(--muted); }
+
+    .matrix-detail {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+    }
+
+    .matrix-detail-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .matrix-detail-title { font-family: var(--font-display); font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
+    .matrix-detail-role { font-family: var(--font-mono); font-size: 11px; color: var(--accent); }
+
+    .tech-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .tech-cards-grid { grid-template-columns: 1fr; }
+    }
+
+    .tech-card {
+      padding: 16px;
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .tech-card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+    .tech-card-name { font-family: var(--font-mono); font-size: 13px; font-weight: 600; color: var(--ink); }
+    .tech-card-cat { font-family: var(--font-mono); font-size: 10px; color: var(--dim); text-transform: uppercase; }
+    .tech-card-note { font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+    /* =========================================================================
+     * 9. EXPERIENCE LEDGER (04 / EXPERIENCE & EDUCATION)
+     * ========================================================================= */
+    .ledger-list { border-top: 1px solid var(--border); }
+
+    .ledger-entry {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 32px;
+      padding: 32px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (max-width: 760px) {
+      .ledger-entry { grid-template-columns: 1fr; gap: 12px; padding: 24px 0; }
+    }
+
+    .ledger-period { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+    .ledger-badge {
+      display: inline-block;
+      margin-top: 8px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 2px 7px;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      color: var(--accent);
+      background-color: var(--surface);
+    }
+
+    .ledger-role { font-family: var(--font-display); font-size: 21px; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
+    .ledger-org { font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); margin-top: 3px; margin-bottom: 16px; }
+
+    .ledger-points { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .ledger-points li { position: relative; padding-left: 16px; font-size: 14px; color: var(--muted); line-height: 1.62; }
+    .ledger-points li::before { content: '—'; position: absolute; left: 0; color: var(--accent); }
+
+    /* =========================================================================
+     * 10. CONTACT & QUERY FORM (05 / INITIATE CONTACT)
+     * ========================================================================= */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .contact-grid { grid-template-columns: 1fr; gap: 32px; }
+    }
+
+    .contact-lead {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 3vw, 36px);
+      font-weight: 600;
+      letter-spacing: -0.035em;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .contact-copy {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 24px;
+      max-width: 440px;
+    }
+
+    .contact-channels { display: flex; flex-direction: column; gap: 10px; }
+
+    .channel-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      transition: border-color 150ms ease;
+    }
+
+    .channel-row:hover { border-color: var(--border-strong); }
+    .channel-key { color: var(--muted); font-size: 10.5px; }
+    .channel-val { color: var(--ink); font-weight: 500; word-break: break-all; }
+
+    .copy-mini-btn {
+      padding: 5px 10px;
+      border-radius: 3px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink);
+      white-space: nowrap;
+      transition: border-color 150ms ease, color 150ms ease;
+    }
+
+    .copy-mini-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .copy-mini-btn.is-copied { border-color: var(--green); color: var(--green); }
+
+    .composer-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 560px) {
+      .form-row-2 { grid-template-columns: 1fr; }
+    }
+
+    .form-field { margin-bottom: 14px; }
+
+    .form-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      padding: 10px 12px;
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      color: var(--ink);
+      transition: border-color 150ms ease;
+    }
+
+    .form-select {
+      appearance: none;
+      background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+      background-position: calc(100% - 16px) 50%, calc(100% - 11px) 50%;
+      background-size: 5px 5px, 5px 5px;
+      background-repeat: no-repeat;
+      padding-right: 32px;
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .form-input.is-invalid,
+    .form-select.is-invalid,
+    .form-textarea.is-invalid {
+      border-color: var(--accent);
+    }
+
+    .field-error {
+      display: block;
+      min-height: 16px;
+      margin-top: 4px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--accent);
+    }
+
+    .form-textarea { min-height: 108px; resize: vertical; }
+
+    .form-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .form-global-error {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent);
+    }
+
+    /* In-Page Confirmation Panel */
+    .confirm-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .confirm-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      align-self: flex-start;
+      padding: 5px 10px;
+      border-radius: 3px;
+      background-color: var(--green-soft);
+      color: var(--green);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .confirm-title {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .confirm-preview {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      line-height: 1.6;
+      color: var(--muted);
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 180px;
+      overflow-y: auto;
+    }
+
+    .confirm-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Colophon Footer */
+    .colophon {
+      padding: 24px 40px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 900px) { .colophon { padding: 20px 24px; } }
+    @media (max-width: 520px) { .colophon { padding: 20px 16px; } }
+
+    .back-top-btn {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink);
+      padding: 5px 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background-color: var(--surface);
+      transition: border-color 150ms ease, color 150ms ease;
+    }
+
+    .back-top-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* =========================================================================
+     * 11. SLIDE-OVER CASE STUDY DRAWER
      * ========================================================================= */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 50;
+      z-index: 60;
       background-color: var(--backdrop);
-      backdrop-filter: blur(3px);
-      -webkit-backdrop-filter: blur(3px);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 240ms ease;
+      transition: opacity 220ms ease;
     }
 
-    .drawer-backdrop.is-open {
-      opacity: 1;
-      pointer-events: auto;
-    }
+    .drawer-backdrop.is-open { opacity: 1; pointer-events: auto; }
 
-    .drawer-sheet {
+    .drawer-panel {
       position: fixed;
       top: 0;
       right: 0;
       bottom: 0;
-      z-index: 51;
+      z-index: 61;
       width: 100%;
-      max-width: 540px;
-      background-color: var(--drawer-bg);
-      border-left: 1px solid var(--hairline);
+      max-width: 640px;
+      background-color: var(--bg);
+      border-left: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-drawer);
       display: flex;
       flex-direction: column;
       transform: translateX(100%);
-      transition: transform 300ms var(--ease-out);
+      transition: transform 300ms var(--ease);
     }
 
-    .drawer-sheet.is-open {
-      transform: translateX(0);
-    }
+    .drawer-panel.is-open { transform: translateX(0); }
 
-    @media (max-width: 640px) {
-      .drawer-sheet {
-        top: auto;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        max-width: 100%;
-        max-height: 86vh;
-        border-left: none;
-        border-top: 1px solid var(--hairline);
-        border-radius: 14px 14px 0 0;
-        transform: translateY(100%);
-      }
-
-      .drawer-sheet.is-open {
-        transform: translateY(0);
-      }
-    }
-
-    .drawer-header {
+    .drawer-head {
+      padding: 18px 28px;
+      border-bottom: 1px solid var(--border);
+      background-color: var(--surface);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 18px 28px;
-      border-bottom: 1px solid var(--hairline);
-      flex-shrink: 0;
+      gap: 12px;
     }
 
-    .drawer-meta {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--tertiary);
-    }
+    .drawer-code { font-family: var(--font-mono); font-size: 11px; color: var(--accent); letter-spacing: 0.06em; }
 
     .drawer-close {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 13px;
-      color: var(--muted);
-      padding: 4px 8px;
-      margin-right: -8px;
-      border-radius: 5px;
-      transition: color 160ms ease, background-color 160ms ease;
-    }
-
-    .drawer-close:hover {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 5px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
       color: var(--ink);
-      background-color: var(--surface-hover);
+      background-color: var(--bg);
     }
 
-    .drawer-body {
-      padding: 32px 28px 48px;
-      overflow-y: auto;
-      flex: 1;
+    .drawer-close:hover { border-color: var(--accent); color: var(--accent); }
+
+    .drawer-content { flex: 1; overflow-y: auto; padding: 28px; }
+
+    @media (max-width: 520px) {
+      .drawer-head { padding: 14px 18px; }
+      .drawer-content { padding: 20px 18px; }
     }
 
-    @media (max-width: 640px) {
-      .drawer-header {
-        padding: 16px 20px;
-      }
-      .drawer-body {
-        padding: 24px 20px 36px;
-      }
+    .drawer-title { font-family: var(--font-display); font-size: 25px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; margin-bottom: 16px; }
+
+    .drawer-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
     }
 
-    .drawer-title {
-      font-size: 19px;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      line-height: 1.35;
-      color: var(--ink);
+    @media (max-width: 480px) {
+      .drawer-metrics { grid-template-columns: 1fr; }
+    }
+
+    .drawer-metric-box {
+      padding: 10px 12px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .drawer-metric-val { font-family: var(--font-mono); font-size: 13px; font-weight: 600; color: var(--ink); }
+    .drawer-metric-lbl { font-family: var(--font-mono); font-size: 9.5px; color: var(--muted); text-transform: uppercase; margin-top: 2px; }
+
+    .drawer-diagram {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px;
       margin-bottom: 22px;
     }
 
-    .drawer-prose p {
-      font-size: 14.5px;
-      line-height: 1.72;
-      color: var(--muted);
-      margin-bottom: 16px;
-    }
+    .drawer-diagram svg { width: 100%; height: auto; display: block; }
 
-    .drawer-prose h4 {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--ink);
-      margin-top: 24px;
-      margin-bottom: 8px;
-    }
-
-    .drawer-prose code {
+    .drawer-sec-label {
       font-family: var(--font-mono);
-      font-size: 12.5px;
-      background-color: var(--code-bg);
-      color: var(--ink);
-      padding: 2px 5px;
-      border-radius: 4px;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 8px;
+      margin-top: 20px;
     }
+
+    .drawer-text { font-size: 14.5px; color: var(--muted); line-height: 1.7; }
+
+    .drawer-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
+    .drawer-list li { position: relative; padding-left: 16px; font-size: 14px; color: var(--ink); line-height: 1.6; }
+    .drawer-list li::before { content: '→'; position: absolute; left: 0; color: var(--accent); }
   </style>
 </head>
 <body>
-  <div class="page">
 
-    <!-- ==================== 1. TOP HEADER ==================== -->
-    <header class="site-header stagger stagger-1">
-      <div>
-        <h1 class="identity-name">Priyansh Mani Tripathi</h1>
-        <p class="identity-meta">Fullstack Software Engineer · Gurugram, IN</p>
-      </div>
-      <div class="header-controls">
-        <span id="ist-clock" class="ist-clock" aria-label="Current local time in Gurugram, India">--:-- IST</span>
-        <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle color theme" title="Toggle theme">
-          <!-- Sun icon (shown in dark mode) -->
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <!-- ==================== 1. PRECISION TOP BAR ==================== -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <a href="#top" class="brand-link" aria-label="Priyansh Mani Tripathi Home">
+        <span class="brand-badge">PT</span>
+        <span class="brand-domain">priyanshtripathi.tech</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a class="nav-item is-active" href="#lab"><span>01</span>Lab</a>
+        <a class="nav-item" href="#work"><span>02</span>Work</a>
+        <a class="nav-item" href="#stack"><span>03</span>Stack</a>
+        <a class="nav-item" href="#experience"><span>04</span>Experience</a>
+        <a class="nav-item" href="#contact"><span>05</span>Contact</a>
+      </nav>
+
+      <div class="top-bar-right">
+        <a href="./priyansh_tripathi_resume.pdf" download="priyansh_tripathi_resume.pdf" class="nav-resume-btn">Resume ↓</a>
+        <div class="telemetry-clock" aria-label="Live Gurugram IST Clock">
+          <span class="clock-dot" aria-hidden="true"></span>
+          <span class="clock-city">GURUGRAM ·</span>
+          <span id="ist-clock">--:--:-- IST</span>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle Dark or Light Theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
           </svg>
-          <!-- Moon icon (shown in light mode) -->
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
           </svg>
+          <span id="theme-label">LIGHT</span>
         </button>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <main>
+  <div id="top" class="blueprint-shell">
 
-      <!-- ==================== 2. INTRO / BIO ==================== -->
-      <section class="bio stagger stagger-2" aria-label="Introduction">
-        <p>
-          I build <span class="editorial-italic">high-density web interfaces</span> and resilient backend systems. Over the last four years, I've focused on financial desktop interoperability, real-time data grids, and migrating legacy .NET services to modern architectures.
-        </p>
-        <p>
-          Previously a Fullstack Engineer at Nirvana Solutions working with React, TypeScript, OpenFin, FDC3, and C# .NET. Outside of work, I build side projects like Clothing Devta and tinker with developer tooling.
-        </p>
+    <!-- ==================== 2. ASYMMETRIC MONUMENTAL HERO ==================== -->
+    <section id="lab" class="hero-section">
+      <div class="hero-grid">
 
-        <nav class="links-row" aria-label="External links">
-          <a class="quiet-link" href="https://github.com/PriyanshTri" target="_blank" rel="noopener noreferrer">
-            GitHub <span class="arrow" aria-hidden="true">↗</span>
-          </a>
-          <a class="quiet-link" href="https://linkedin.com/in/PriyanshTri" target="_blank" rel="noopener noreferrer">
-            LinkedIn <span class="arrow" aria-hidden="true">↗</span>
-          </a>
-          <a class="quiet-link" href="#experience">
-            Resume <span class="arrow" aria-hidden="true">↗</span>
-          </a>
-          <button id="copy-email" class="email-copy-btn" type="button" aria-label="Copy email address priyanshtripathi007@gmail.com">
-            priyanshtripathi007@gmail.com
-          </button>
-        </nav>
-      </section>
-
-      <!-- ==================== 3. SELECTED WORK ==================== -->
-      <section class="section stagger stagger-3" aria-labelledby="heading-work">
-        <h2 id="heading-work" class="section-label">Selected Work</h2>
-
-        <div class="work-list dim-group">
-
-          <!-- Project 1: Clothing Devta -->
-          <article class="work-item dim-item">
-            <button class="work-trigger" type="button" aria-expanded="false" aria-controls="work-panel-1">
-              <div class="work-main">
-                <span class="work-title">Clothing Devta</span>
-                <span class="work-desc">Streetwear e-commerce storefront &amp; brand platform</span>
-              </div>
-              <div class="work-right">
-                <span class="work-year">2025 — 2026</span>
-                <span class="plus-icon" aria-hidden="true"></span>
-              </div>
-            </button>
-            <div id="work-panel-1" class="work-panel">
-              <div class="work-panel-inner">
-                <div class="work-details">
-                  <p>
-                    Built on a Shopify backend with Razorpay and Paytm payment integrations, custom AI garment mockup generation, and virtual try-on workflows. Migrated the storefront and API layer off Lovable and Supabase to Vercel with custom API routing for lower latency and cleaner deployment control.
-                  </p>
-                  <div class="work-meta-line">
-                    <span class="work-tech">React · TypeScript · Shopify · Razorpay · Vercel</span>
-                    <a class="work-ext-link" href="https://clothingdevta.com" target="_blank" rel="noopener noreferrer">Visit ↗</a>
-                  </div>
-                </div>
-              </div>
+        <!-- Left Column -->
+        <div class="hero-left">
+          <div>
+            <div class="status-pill">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span>FULLSTACK ENGINEER · GURUGRAM, IN · 4+ YRS</span>
             </div>
-          </article>
 
-          <!-- Project 2: Financial Desktop Interop -->
-          <article class="work-item dim-item">
-            <button class="work-trigger" type="button" aria-expanded="false" aria-controls="work-panel-2">
-              <div class="work-main">
-                <span class="work-title">Financial Desktop Interop</span>
-                <span class="work-desc">Multi-window trading &amp; portfolio workspace at Nirvana Solutions</span>
-              </div>
-              <div class="work-right">
-                <span class="work-year">2023 — 2026</span>
-                <span class="plus-icon" aria-hidden="true"></span>
-              </div>
-            </button>
-            <div id="work-panel-2" class="work-panel">
-              <div class="work-panel-inner">
-                <div class="work-details">
-                  <p>
-                    Engineered real-time, high-frequency portfolio views using React, TypeScript, Redux, and AG Grid Enterprise inside OpenFin containers. Implemented FDC3 context sharing across desktop applications backed by SignalR and modernized .NET services.
-                  </p>
-                  <div class="work-meta-line">
-                    <span class="work-tech">React · TypeScript · AG Grid · OpenFin · FDC3 · .NET</span>
-                    <span class="work-tech">Nirvana Solutions</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
+            <h1 class="hero-headline">
+              Engineering <span class="accent-word">resilient</span> systems &amp; high-craft web interfaces.
+            </h1>
 
-          <!-- Project 3: devcache -->
-          <article class="work-item dim-item">
-            <button class="work-trigger" type="button" aria-expanded="false" aria-controls="work-panel-3">
-              <div class="work-main">
-                <span class="work-title">devcache</span>
-                <span class="work-desc">Personal developer knowledge &amp; snippet utility</span>
-              </div>
-              <div class="work-right">
-                <span class="work-year">2025</span>
-                <span class="plus-icon" aria-hidden="true"></span>
-              </div>
-            </button>
-            <div id="work-panel-3" class="work-panel">
-              <div class="work-panel-inner">
-                <div class="work-details">
-                  <p>
-                    Fast, keyboard-first web workspace designed for capturing and retrieving engineering references, commands, and system notes with minimal friction and zero visual clutter.
-                  </p>
-                  <div class="work-meta-line">
-                    <span class="work-tech">TypeScript · React · Local Caching</span>
-                    <a class="work-ext-link" href="https://github.com/PriyanshTri/devcache" target="_blank" rel="noopener noreferrer">Source ↗</a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
+            <p class="hero-bio">
+              I'm <strong>Priyansh Mani Tripathi</strong>. I architect real-time financial desktop workspaces, high-throughput C# .NET backends, and end-to-end web products.
+            </p>
 
-          <!-- Project 4: connectify -->
-          <article class="work-item dim-item">
-            <button class="work-trigger" type="button" aria-expanded="false" aria-controls="work-panel-4">
-              <div class="work-main">
-                <span class="work-title">connectify</span>
-                <span class="work-desc">Fullstack web communication &amp; networking application</span>
-              </div>
-              <div class="work-right">
-                <span class="work-year">2024</span>
-                <span class="plus-icon" aria-hidden="true"></span>
-              </div>
-            </button>
-            <div id="work-panel-4" class="work-panel">
-              <div class="work-panel-inner">
-                <div class="work-details">
-                  <p>
-                    End-to-end TypeScript and relational SQL application exploring predictable client state management, clean REST API design, and responsive multi-pane UI architecture.
-                  </p>
-                  <div class="work-meta-line">
-                    <span class="work-tech">TypeScript · React · SQL · REST APIs</span>
-                    <a class="work-ext-link" href="https://github.com/PriyanshTri/connectify" target="_blank" rel="noopener noreferrer">Source ↗</a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-
-        </div>
-      </section>
-
-      <!-- ==================== 4. EXPERIENCE LEDGER ==================== -->
-      <section id="experience" class="section stagger stagger-4" aria-labelledby="heading-experience">
-        <h2 id="heading-experience" class="section-label">Experience</h2>
-
-        <div class="ledger">
-          <div class="ledger-row">
-            <div class="ledger-date">2022 — 2026</div>
-            <div>
-              <h3 class="ledger-role">Fullstack Software Engineer</h3>
-              <p class="ledger-org">Nirvana Solutions India Pvt. Ltd.</p>
-              <ul class="ledger-bullets">
-                <li>Built reusable React, TypeScript, and AG Grid components for institutional financial workflows.</li>
-                <li>Refactored legacy .NET Framework 4.8 backend services to .NET Core 6, modernizing WCF and SignalR communication layers.</li>
-                <li>Led desktop interoperability integrations with OpenFin and FDC3, and migrated CI/CD build pipelines to Azure CI.</li>
-              </ul>
+            <div class="hero-actions">
+              <!-- PRIMARY MAIN CTA: DOWNLOAD RESUME -->
+              <a href="./priyansh_tripathi_resume.pdf" download="priyansh_tripathi_resume.pdf" class="btn-primary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span>Download Resume</span>
+                <span class="btn-subtag">PDF</span>
+              </a>
+              <a href="#work" class="btn-secondary">Explore Work ↓</a>
+              <a href="#contact" class="btn-secondary">Contact →</a>
             </div>
           </div>
 
-          <div class="ledger-row">
-            <div class="ledger-date">2018 — 2022</div>
-            <div>
-              <h3 class="ledger-role">B.Tech, Computer Science</h3>
-              <p class="ledger-org">GLA University</p>
-              <ul class="ledger-bullets">
-                <li>Focused on algorithms, data structures, relational databases, and software systems (8.08 GPA).</li>
-              </ul>
+          <div class="telemetry-strip">
+            <div class="telemetry-cell">
+              <div class="telemetry-val">4+ YRS</div>
+              <div class="telemetry-lbl">Production Engineering</div>
+            </div>
+            <div class="telemetry-cell">
+              <div class="telemetry-val">.NET 6 &amp; REACT</div>
+              <div class="telemetry-lbl">Core Architecture</div>
+            </div>
+            <div class="telemetry-cell">
+              <div class="telemetry-val">OPENFIN / FDC3</div>
+              <div class="telemetry-lbl">Financial Desktop Interop</div>
             </div>
           </div>
         </div>
-      </section>
 
-      <!-- ==================== 5. ENGINEERING NOTES ==================== -->
-      <section class="section stagger stagger-5" aria-labelledby="heading-notes">
-        <h2 id="heading-notes" class="section-label">Notes</h2>
+        <!-- Right Column — INTERACTIVE ENGINEERING LAB -->
+        <div class="lab-module" aria-label="Interactive Engineering Lab">
+          <div class="lab-header">
+            <div class="lab-title">
+              <span class="lab-led" aria-hidden="true"></span>
+              <span>INTERACTIVE ENGINEERING LAB</span>
+            </div>
+            <span class="lab-hw-id">MOD-PT01</span>
+          </div>
 
-        <div class="notes-list dim-group">
-          <div class="note-row dim-item">
-            <button class="note-trigger" type="button" data-note="dotnet-migration">
-              <span class="note-title">Refactoring .NET Framework 4.8 &amp; WCF to .NET 6 without breaking clients</span>
-              <span class="note-date">Aug 2025</span>
-            </button>
+          <div class="lab-tabs" role="tablist">
+            <button class="lab-tab is-active" role="tab" aria-selected="true" data-lab="fdc3" type="button">01 / FDC3 BUS</button>
+            <button class="lab-tab" role="tab" aria-selected="false" data-lab="grid" type="button">02 / LIVE GRID</button>
+            <button class="lab-tab" role="tab" aria-selected="false" data-lab="vector" type="button">03 / VECTOR FIELD</button>
           </div>
-          <div class="note-row dim-item">
-            <button class="note-trigger" type="button" data-note="ag-grid-perf">
-              <span class="note-title">Keeping AG Grid smooth under high-frequency financial updates</span>
-              <span class="note-date">May 2025</span>
-            </button>
-          </div>
-          <div class="note-row dim-item">
-            <button class="note-trigger" type="button" data-note="vercel-migration">
-              <span class="note-title">Moving an e-commerce stack off Supabase/Lovable to Vercel</span>
-              <span class="note-date">Nov 2025</span>
-            </button>
+
+          <div class="lab-stage">
+
+            <!-- TAB 1: FDC3 BUS SIMULATOR -->
+            <div class="lab-pane is-active" id="pane-fdc3" role="tabpanel">
+              <div class="fdc3-toolbar">
+                <span class="fdc3-hint">Click any ticker to broadcast FDC3 context:</span>
+                <div class="channel-picker" aria-label="FDC3 Channel">
+                  <button class="ch-btn is-active" data-ch="red" data-color="#FF4D1A" type="button">
+                    <span class="ch-swatch" style="background:#FF4D1A"></span>RED
+                  </button>
+                  <button class="ch-btn" data-ch="green" data-color="#22C55E" type="button">
+                    <span class="ch-swatch" style="background:#22C55E"></span>GRN
+                  </button>
+                  <button class="ch-btn" data-ch="blue" data-color="#3B82F6" type="button">
+                    <span class="ch-swatch" style="background:#3B82F6"></span>BLU
+                  </button>
+                </div>
+              </div>
+
+              <div class="fdc3-workspace">
+                <div class="micro-panel">
+                  <div class="micro-head">
+                    <span>TICKER BLOTTER</span>
+                    <span class="micro-ch-pill" id="ch-pill-1"></span>
+                  </div>
+                  <div class="ticker-list" id="fdc3-tickers">
+                    <button class="ticker-row is-selected" data-sym="NVDA" type="button">
+                      <span class="ticker-sym">NVDA</span>
+                      <span class="ticker-px">142.80</span>
+                    </button>
+                    <button class="ticker-row" data-sym="AAPL" type="button">
+                      <span class="ticker-sym">AAPL</span>
+                      <span class="ticker-px">229.45</span>
+                    </button>
+                    <button class="ticker-row" data-sym="MSFT" type="button">
+                      <span class="ticker-sym">MSFT</span>
+                      <span class="ticker-px">438.12</span>
+                    </button>
+                    <button class="ticker-row" data-sym="INFY" type="button">
+                      <span class="ticker-sym">INFY</span>
+                      <span class="ticker-px">22.64</span>
+                    </button>
+                    <button class="ticker-row" data-sym="TCS" type="button">
+                      <span class="ticker-sym">TCS</span>
+                      <span class="ticker-px">48.90</span>
+                    </button>
+                  </div>
+                </div>
+
+                <svg class="fdc3-bus-svg" viewBox="0 0 44 180" fill="none" aria-hidden="true">
+                  <line x1="0" y1="90" x2="44" y2="90" stroke="var(--border-strong)" stroke-width="1.5" stroke-dasharray="3 3" />
+                  <rect x="12" y="64" width="20" height="52" rx="3" fill="var(--surface-2)" stroke="var(--border-strong)" />
+                  <text x="22" y="93" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono" font-size="7" transform="rotate(-90 22 90)">BUS</text>
+                  <circle id="bus-pulse" cx="4" cy="90" r="3.5" fill="#FF4D1A" opacity="0" />
+                </svg>
+
+                <div class="micro-panel">
+                  <div class="micro-head">
+                    <span>ORDER TICKET</span>
+                    <span class="micro-ch-pill" id="ch-pill-2"></span>
+                  </div>
+                  <div class="order-ticket-body" id="order-ticket">
+                    <div>
+                      <div class="ot-symbol" id="ot-sym">NVDA</div>
+                      <div class="ot-name" id="ot-name">NVIDIA Corp · NASDAQ</div>
+                    </div>
+                    <div class="ot-prices">
+                      <div class="ot-box">
+                        <div class="ot-box-lbl">BID</div>
+                        <div class="ot-box-val" id="ot-bid">142.78</div>
+                      </div>
+                      <div class="ot-box">
+                        <div class="ot-box-lbl">ASK</div>
+                        <div class="ot-box-val" id="ot-ask">142.82</div>
+                      </div>
+                    </div>
+                    <div class="ot-meta">
+                      <span id="ot-spread">SPRD 0.04</span>
+                      <span id="ot-latency">0.3ms</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="fdc3-log" id="fdc3-log">
+                <div class="fdc3-log-line"><strong>fdc3.broadcast</strong>({ type: "fdc3.instrument", id: { ticker: "NVDA" }, channel: "red" })</div>
+              </div>
+            </div>
+
+            <!-- TAB 2: LIVE HIGH-FREQUENCY GRID -->
+            <div class="lab-pane" id="pane-grid" role="tabpanel">
+              <div class="grid-toolbar">
+                <div class="grid-metrics">
+                  <span>STREAM: <strong id="grid-ups">24</strong> UPS/S</span>
+                  <span>SORT: <strong id="grid-sort-lbl">SYMBOL</strong></span>
+                </div>
+                <button id="grid-toggle" class="stream-btn" type="button">PAUSE STREAM</button>
+              </div>
+              <div class="live-table-wrap">
+                <table class="live-table">
+                  <thead>
+                    <tr>
+                      <th data-sort="sym">SYMBOL ↕</th>
+                      <th class="num" data-sort="price">PRICE ↕</th>
+                      <th class="num" data-sort="delta">CHG % ↕</th>
+                      <th class="num" data-sort="vol">VOL ↕</th>
+                    </tr>
+                  </thead>
+                  <tbody id="live-grid-body"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- TAB 3: MAGNETIC VECTOR FIELD CANVAS -->
+            <div class="lab-pane" id="pane-vector" role="tabpanel">
+              <div class="vector-wrap" id="vector-wrap">
+                <canvas id="vector-canvas"></canvas>
+                <div class="vector-hud">
+                  <span>MOVE POINTER / TOUCH FIELD</span>
+                  <span id="vector-coords">X: 000 · Y: 000</span>
+                </div>
+              </div>
+            </div>
+
           </div>
         </div>
-      </section>
 
-      <!-- ==================== 6. STACK DEFINITION TABLE ==================== -->
-      <section class="section stagger stagger-6" aria-labelledby="heading-stack">
-        <h2 id="heading-stack" class="section-label">Stack</h2>
-
-        <div class="stack-table">
-          <div class="stack-row">
-            <div class="stack-key">Frontend</div>
-            <div class="stack-val">React, TypeScript, JavaScript, Redux, HTML, CSS</div>
-          </div>
-          <div class="stack-row">
-            <div class="stack-key">Backend &amp; Data</div>
-            <div class="stack-val">C#, .NET Core, SQL, Java, SignalR, REST APIs</div>
-          </div>
-          <div class="stack-row">
-            <div class="stack-key">Desktop &amp; Grid</div>
-            <div class="stack-val">OpenFin, FDC3, AG Grid Enterprise</div>
-          </div>
-          <div class="stack-row">
-            <div class="stack-key">Tooling &amp; Cloud</div>
-            <div class="stack-val">Azure CI, Vercel, Git, Shopify, Razorpay</div>
-          </div>
-        </div>
-      </section>
-
-    </main>
-
-    <!-- ==================== 7. MINIMAL FOOTER ==================== -->
-    <footer class="site-footer stagger stagger-7">
-      <span>priyanshtripathi.tech · Handcrafted HTML &amp; CSS</span>
-      <div class="footer-links">
-        <a href="https://github.com/PriyanshTri" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://linkedin.com/in/PriyanshTri" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href="mailto:priyanshtripathi007@gmail.com">Email</a>
       </div>
+    </section>
+
+    <!-- ==================== 3. SELECTED WORK ==================== -->
+    <section id="work" class="section-block">
+      <div class="crosshair-tl" aria-hidden="true"></div>
+      <div class="crosshair-tr" aria-hidden="true"></div>
+
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">02 / SELECTED WORK</div>
+          <h2 class="section-title">Production systems &amp; shipped products.</h2>
+        </div>
+        <div class="work-controls">
+          <div class="filter-bar" id="work-filter-bar" role="group" aria-label="Filter projects by category">
+            <button class="filter-btn is-active" data-filter="all" aria-pressed="true" type="button">All [04]</button>
+            <button class="filter-btn" data-filter="systems" aria-pressed="false" type="button">FinTech &amp; Systems [02]</button>
+            <button class="filter-btn" data-filter="product" aria-pressed="false" type="button">Product &amp; Fullstack [02]</button>
+            <button class="filter-btn" data-filter="backend" aria-pressed="false" type="button">Backend &amp; Infra [01]</button>
+          </div>
+          <div id="work-filter-status" class="filter-status" aria-live="polite">Showing 4 of 4 projects</div>
+        </div>
+      </div>
+
+      <div class="work-grid" id="work-grid">
+
+        <!-- Card 01: Financial Desktop Interop Suite -->
+        <article class="project-card" data-categories="fintech systems">
+          <div class="project-visual">
+            <span class="visual-tag">OPENFIN · FDC3 · AG GRID</span>
+            <svg viewBox="0 0 420 170" fill="none" aria-label="Financial Desktop Interop Suite Schematic">
+              <rect x="14" y="20" width="160" height="130" rx="4" stroke="var(--border-strong)" fill="var(--surface)" />
+              <line x1="14" y1="38" x2="174" y2="38" stroke="var(--border)" />
+              <circle cx="24" cy="29" r="2.5" fill="var(--accent)" />
+              <text x="34" y="32" fill="var(--muted)" font-family="JetBrains Mono" font-size="7.5">OPENFIN WORKSPACE</text>
+              <rect x="24" y="48" width="140" height="44" rx="2" stroke="var(--border)" fill="var(--bg)" />
+              <text x="94" y="73" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono" font-size="8">AG GRID · 60FPS</text>
+              <rect x="24" y="102" width="140" height="36" rx="2" stroke="var(--accent)" fill="var(--accent-soft)" />
+              <text x="94" y="123" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono" font-size="8">FDC3 CONTEXT BUS</text>
+              <path d="M174 85 H238" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 3" />
+              <polygon points="238,81 246,85 238,89" fill="var(--accent)" />
+              <rect x="248" y="28" width="158" height="114" rx="4" stroke="var(--border-strong)" fill="var(--surface)" />
+              <text x="327" y="56" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono" font-size="8.5" font-weight="600">SYNCED MODULES</text>
+              <rect x="262" y="68" width="130" height="26" rx="2" stroke="var(--border)" fill="var(--bg)" />
+              <text x="327" y="84" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono" font-size="7.5">ORDER TICKET · RISK</text>
+              <rect x="262" y="102" width="130" height="26" rx="2" stroke="var(--border)" fill="var(--bg)" />
+              <text x="327" y="118" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono" font-size="7.5">REACT · TYPESCRIPT</text>
+            </svg>
+          </div>
+          <div class="project-body">
+            <div>
+              <div class="project-meta">
+                <span class="project-num">01 / FINTECH &amp; SYSTEMS</span>
+                <span>NIRVANA SOLUTIONS</span>
+              </div>
+              <h3 class="project-title">Financial Desktop Interop Suite</h3>
+              <p class="project-desc">
+                Architected multi-window institutional trading workspaces using OpenFin, FDC3 color channels, React, TypeScript, and AG Grid Enterprise with sub-millisecond cross-window context syncing.
+              </p>
+            </div>
+            <div class="project-footer">
+              <div class="tag-list">
+                <span class="tech-tag">OpenFin</span>
+                <span class="tech-tag">FDC3</span>
+                <span class="tech-tag">AG Grid</span>
+                <span class="tech-tag">React / TS</span>
+                <span class="tech-tag">C# .NET</span>
+              </div>
+              <button class="inspect-btn" data-case="interop" type="button">Inspect Architecture →</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 02: Legacy .NET 4.8 to .NET Core 6 Migration & Azure CI -->
+        <article class="project-card" data-categories="systems backend">
+          <div class="project-visual">
+            <span class="visual-tag">.NET CORE 6 · SIGNALR · AZURE CI</span>
+            <svg viewBox="0 0 420 170" fill="none" aria-label="Legacy .NET 4.8 to .NET Core 6 Migration Schematic">
+              <rect x="14" y="42" width="110" height="86" rx="4" stroke="var(--border)" fill="var(--surface)" stroke-dasharray="4 3" />
+              <text x="69" y="78" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono" font-size="8.5">.NET 4.8</text>
+              <text x="69" y="94" text-anchor="middle" fill="var(--dim)" font-family="JetBrains Mono" font-size="7.5">LEGACY WCF</text>
+              <path d="M124 85 H166" stroke="var(--accent)" stroke-width="1.5" />
+              <polygon points="166,81 174,85 166,89" fill="var(--accent)" />
+              <rect x="176" y="34" width="116" height="102" rx="4" stroke="var(--accent)" fill="var(--accent-soft)" />
+              <text x="234" y="72" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono" font-size="9" font-weight="600">.NET CORE 6</text>
+              <text x="234" y="90" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono" font-size="7.5">SIGNALR HUBS</text>
+              <text x="234" y="106" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono" font-size="7">SQL SERVER</text>
+              <path d="M292 85 H322" stroke="var(--border-strong)" stroke-width="1.5" />
+              <rect x="324" y="46" width="82" height="78" rx="4" stroke="var(--border-strong)" fill="var(--surface)" />
+              <text x="365" y="82" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono" font-size="8">AZURE CI</text>
+              <text x="365" y="97" text-anchor="middle" fill="var(--green)" font-family="JetBrains Mono" font-size="7">AUTOMATED</text>
+            </svg>
+          </div>
+          <div class="project-body">
+            <div>
+              <div class="project-meta">
+                <span class="project-num">02 / BACKEND &amp; INFRA</span>
+                <span>MODERNIZATION</span>
+              </div>
+              <h3 class="project-title">Legacy .NET 4.8 to .NET Core 6 Migration &amp; Azure CI</h3>
+              <p class="project-desc">
+                Refactored mission-critical .NET Framework 4.8 duplex WCF services into .NET Core 6 APIs and resilient SignalR real-time hubs backed by SQL Server and automated Azure DevOps CI pipelines.
+              </p>
+            </div>
+            <div class="project-footer">
+              <div class="tag-list">
+                <span class="tech-tag">C# .NET Core 6</span>
+                <span class="tech-tag">WCF / SignalR</span>
+                <span class="tech-tag">SQL Server</span>
+                <span class="tech-tag">Azure DevOps</span>
+              </div>
+              <button class="inspect-btn" data-case="migration" type="button">Inspect Architecture →</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 03: Clothing Devta -->
+        <article class="project-card" data-categories="product fullstack">
+          <div class="project-visual">
+            <span class="visual-tag">CLOTHINGDEVTA.COM · 2025</span>
+            <svg viewBox="0 0 420 170" fill="none" aria-label="Clothing Devta Commerce & AI Pipeline">
+              <rect x="14" y="24" width="118" height="122" rx="4" stroke="var(--border-strong)" fill="var(--surface)" />
+              <text x="73" y="46" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono" font-size="8" font-weight="600">STOREFRONT</text>
+              <path d="M55 68 L73 60 L91 68 L87 102 H59 Z" stroke="var(--accent)" stroke-width="1.3" fill="var(--accent-soft)" />
+              <text x="73" y="128" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono" font-size="7.5">SHOPIFY API</text>
+              <path d="M132 85 H168" stroke="var(--border-strong)" stroke-dasharray="3 3" />
+              <rect x="170" y="30" width="114" height="46" rx="3" stroke="var(--accent)" fill="var(--surface)" />
+              <text x="227" y="51" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono" font-size="8">AI TRY-ON</text>
+              <text x="227" y="64" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono" font-size="7">MOCKUP GEN</text>
+              <rect x="170" y="94" width="114" height="46" rx="3" stroke="var(--border-strong)" fill="var(--surface)" />
+              <text x="227" y="115" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono" font-size="8">CHECKOUT</text>
+              <text x="227" y="128" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono" font-size="7">RAZORPAY · PAYTM</text>
+              <path d="M284 53 H310 V85 H328 M284 117 H310 V85" stroke="var(--border-strong)" />
+              <rect x="330" y="58" width="76" height="54" rx="3" stroke="var(--border-strong)" fill="var(--surface)" />
+              <text x="368" y="82" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono" font-size="8">VERCEL</text>
+              <text x="368" y="96" text-anchor="middle" fill="var(--green)" font-family="JetBrains Mono" font-size="7">EDGE API</text>
+            </svg>
+          </div>
+          <div class="project-body">
+            <div>
+              <div class="project-meta">
+                <span class="project-num">03 / PRODUCT &amp; FULLSTACK</span>
+                <span>D2C &amp; AI</span>
+              </div>
+              <h3 class="project-title">Clothing Devta — Headless E-Commerce &amp; AI Try-On Platform</h3>
+              <p class="project-desc">
+                End-to-end streetwear D2C storefront uniting Shopify Storefront APIs, HMAC-verified Razorpay &amp; Paytm payment webhooks, Vercel edge functions, and AI garment mockup &amp; try-on pipelines.
+              </p>
+            </div>
+            <div class="project-footer">
+              <div class="tag-list">
+                <span class="tech-tag">React</span>
+                <span class="tech-tag">Vercel</span>
+                <span class="tech-tag">Shopify API</span>
+                <span class="tech-tag">Razorpay</span>
+                <span class="tech-tag">AI Mockups</span>
+              </div>
+              <button class="inspect-btn" data-case="devta" type="button">Inspect Architecture →</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 04: DevCache & Connectify -->
+        <article class="project-card" data-categories="product fullstack">
+          <div class="project-visual">
+            <span class="visual-tag">TYPESCRIPT · SUPABASE · SQL</span>
+            <svg viewBox="0 0 420 170" fill="none" aria-label="DevCache and Connectify Architecture">
+              <circle cx="84" cy="85" r="34" stroke="var(--accent)" fill="var(--accent-soft)" />
+              <text x="84" y="82" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono" font-size="8.5" font-weight="600">DEVCACHE</text>
+              <text x="84" y="95" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono" font-size="7">LOCAL KV</text>
+              <line x1="118" y1="85" x2="178" y2="52" stroke="var(--border-strong)" />
+              <line x1="118" y1="85" x2="178" y2="118" stroke="var(--border-strong)" />
+              <rect x="180" y="32" width="218" height="42" rx="3" stroke="var(--border-strong)" fill="var(--surface)" />
+              <text x="289" y="57" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono" font-size="8.5">CONNECTIFY · REAL-TIME SYNC</text>
+              <rect x="180" y="96" width="218" height="42" rx="3" stroke="var(--border-strong)" fill="var(--surface)" />
+              <text x="289" y="121" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono" font-size="8.5">SUPABASE · SQL · AUTOMATION</text>
+            </svg>
+          </div>
+          <div class="project-body">
+            <div>
+              <div class="project-meta">
+                <span class="project-num">04 / PRODUCT &amp; FULLSTACK</span>
+                <span>DEVELOPER TOOLING</span>
+              </div>
+              <h3 class="project-title">DevCache &amp; Connectify — Developer Tooling &amp; Real-Time Apps</h3>
+              <p class="project-desc">
+                Open-source developer utilities and real-time fullstack primitives engineered with TypeScript, React, Supabase, and SQL—focused on instant local cache hydration and automated workflows.
+              </p>
+            </div>
+            <div class="project-footer">
+              <div class="tag-list">
+                <span class="tech-tag">TypeScript</span>
+                <span class="tech-tag">React</span>
+                <span class="tech-tag">Supabase</span>
+                <span class="tech-tag">SQL</span>
+              </div>
+              <button class="inspect-btn" data-case="devcache" type="button">Inspect Architecture →</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ==================== 4. INTERACTIVE 4-LAYER SYSTEMS MATRIX ==================== -->
+    <section id="stack" class="section-block">
+      <div class="crosshair-tl" aria-hidden="true"></div>
+      <div class="crosshair-tr" aria-hidden="true"></div>
+
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">03 / TECHNICAL ARCHITECTURE</div>
+          <h2 class="section-title">Systems matrix by layer.</h2>
+        </div>
+        <p class="section-sub">Select any architectural layer to inspect the production stack and implementation patterns.</p>
+      </div>
+
+      <div class="matrix-layout">
+        <div class="matrix-layers" role="tablist" aria-label="Architecture Layers">
+          <button class="layer-btn is-active" data-layer="frontend" role="tab" aria-selected="true" type="button">
+            <span class="layer-idx">01 / LAYER</span>
+            <span class="layer-name">Frontend &amp; UI</span>
+            <span class="layer-summary">React, TypeScript, Redux, 60fps AG Grid</span>
+          </button>
+          <button class="layer-btn" data-layer="interop" role="tab" aria-selected="false" type="button">
+            <span class="layer-idx">02 / LAYER</span>
+            <span class="layer-name">Desktop Interop</span>
+            <span class="layer-summary">OpenFin containers, FDC3, SignalR hubs</span>
+          </button>
+          <button class="layer-btn" data-layer="backend" role="tab" aria-selected="false" type="button">
+            <span class="layer-idx">03 / LAYER</span>
+            <span class="layer-name">Backend &amp; Data</span>
+            <span class="layer-summary">C# .NET Core 6, SQL Server, REST APIs</span>
+          </button>
+          <button class="layer-btn" data-layer="infra" role="tab" aria-selected="false" type="button">
+            <span class="layer-idx">04 / LAYER</span>
+            <span class="layer-name">Infra &amp; AI Tooling</span>
+            <span class="layer-summary">Azure CI, Vercel edge, Playwright, LLMs</span>
+          </button>
+        </div>
+
+        <div class="matrix-detail" id="matrix-detail" role="tabpanel">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. EXPERIENCE LEDGER ==================== -->
+    <section id="experience" class="section-block">
+      <div class="crosshair-tl" aria-hidden="true"></div>
+      <div class="crosshair-tr" aria-hidden="true"></div>
+
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">04 / EXPERIENCE &amp; EDUCATION</div>
+          <h2 class="section-title">Production track record.</h2>
+        </div>
+      </div>
+
+      <div class="ledger-list">
+        <article class="ledger-entry">
+          <div>
+            <div class="ledger-period">2022 — 2026</div>
+            <span class="ledger-badge">4 YEARS · FINTECH</span>
+          </div>
+          <div>
+            <h3 class="ledger-role">Fullstack Software Engineer</h3>
+            <div class="ledger-org">Nirvana Solutions India Pvt. Ltd. · Gurugram</div>
+            <ul class="ledger-points">
+              <li>Built reusable React, TypeScript, Redux, and AG Grid Enterprise interfaces for high-frequency institutional financial workflows.</li>
+              <li>Architected multi-window OpenFin and FDC3 desktop interoperability enabling real-time context broadcasting across trading modules.</li>
+              <li>Refactored legacy .NET Framework 4.8 WCF services to .NET Core 6 and SignalR, improving connection resilience and throughput.</li>
+              <li>Managed relational SQL Server schemas and migrated CI/CD build pipelines to Azure DevOps.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="ledger-entry">
+          <div>
+            <div class="ledger-period">2025 — PRESENT</div>
+            <span class="ledger-badge">FOUNDER · D2C</span>
+          </div>
+          <div>
+            <h3 class="ledger-role">Founder &amp; Lead Engineer</h3>
+            <div class="ledger-org">Clothing Devta · clothingdevta.com</div>
+            <ul class="ledger-points">
+              <li>Engineered custom streetwear e-commerce storefront integrating Shopify Storefront APIs with Razorpay and Paytm payment gateways.</li>
+              <li>Built AI garment mockup generation and virtual try-on pipelines, migrating API routing to Vercel for sub-second edge responses.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="ledger-entry">
+          <div>
+            <div class="ledger-period">2018 — 2022</div>
+            <span class="ledger-badge">B.TECH · CS</span>
+          </div>
+          <div>
+            <h3 class="ledger-role">B.Tech in Computer Science</h3>
+            <div class="ledger-org">GLA University</div>
+            <ul class="ledger-points">
+              <li>Core focus on algorithms, data structures, relational database systems, and fullstack software engineering.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 6. CONTACT & QUERY FORM ==================== -->
+    <section id="contact" class="section-block">
+      <div class="crosshair-tl" aria-hidden="true"></div>
+      <div class="crosshair-tr" aria-hidden="true"></div>
+
+      <div class="section-eyebrow">05 / INITIATE CONTACT</div>
+
+      <div class="contact-grid">
+        <div>
+          <h2 class="contact-lead">Available for Senior Fullstack &amp; Product Engineering roles.</h2>
+          <p class="contact-copy">
+            Open to high-impact teams building financial platforms, developer tools, or modern web products. Based in Gurugram, India — working globally.
+          </p>
+
+          <div class="contact-channels">
+            <div class="channel-row">
+              <div>
+                <div class="channel-key">DIRECT EMAIL</div>
+                <div class="channel-val" id="contact-email-display">priyansh@priyanshtripathi.tech</div>
+              </div>
+              <button id="copy-email-btn" class="copy-mini-btn" type="button">Copy Email</button>
+            </div>
+            <a class="channel-row" href="https://github.com/PriyanshTri" target="_blank" rel="noopener noreferrer">
+              <span class="channel-key">GITHUB</span>
+              <span class="channel-val">github.com/PriyanshTri ↗</span>
+            </a>
+            <a class="channel-row" href="https://linkedin.com/in/PriyanshTri" target="_blank" rel="noopener noreferrer">
+              <span class="channel-key">LINKEDIN</span>
+              <span class="channel-val">linkedin.com/in/PriyanshTri ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Query Form Container -->
+        <div class="composer-card" id="contact-card">
+          <form id="contact-form" novalidate>
+            <div class="form-row-2">
+              <div class="form-field">
+                <label class="form-label" for="q-name">Name *</label>
+                <input class="form-input" id="q-name" name="name" type="text" placeholder="Priyansh / Jane Doe" autocomplete="name" required />
+                <span class="field-error" id="err-name" role="alert"></span>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="q-email">Email *</label>
+                <input class="form-input" id="q-email" name="email" type="email" placeholder="you@company.com" autocomplete="email" required />
+                <span class="field-error" id="err-email" role="alert"></span>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="q-type">Inquiry Type *</label>
+              <select class="form-select" id="q-type" name="inquiryType" required>
+                <option value="Role / Hiring">Role / Hiring</option>
+                <option value="Architecture Consulting">Architecture Consulting</option>
+                <option value="Collaboration">Collaboration</option>
+                <option value="General">General</option>
+              </select>
+              <span class="field-error" id="err-type" role="alert"></span>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="q-message">Message *</label>
+              <textarea class="form-textarea" id="q-message" name="message" placeholder="Share role details, project scope, or architecture challenge..." required></textarea>
+              <span class="field-error" id="err-message" role="alert"></span>
+            </div>
+
+            <div class="form-actions">
+              <button id="q-submit" class="btn-primary" type="submit">Send Inquiry →</button>
+              <span id="form-global-error" class="form-global-error" role="status" aria-live="polite"></span>
+            </div>
+          </form>
+
+          <!-- In-Page Confirmation Panel (shown after valid submission) -->
+          <div id="confirm-panel" class="confirm-panel" hidden>
+            <div class="confirm-badge" id="confirm-badge">✓ Inquiry Prepared &amp; Ready</div>
+            <h3 class="confirm-title" id="confirm-title">Your inquiry is formatted and ready to send.</h3>
+            <pre class="confirm-preview" id="confirm-preview"></pre>
+            <div class="confirm-actions">
+              <a id="confirm-mailto-btn" class="btn-primary" href="#">Open in Email Client ↗</a>
+              <button id="confirm-copy-btn" class="btn-secondary" type="button">Copy Inquiry Text</button>
+              <button id="confirm-reset-btn" class="btn-secondary" type="button">Send Another Inquiry</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="colophon">
+      <span>PRIYANSH MANI TRIPATHI · BUILT WITHOUT FRAMEWORKS · PRIYANSHTRIPATHI.TECH</span>
+      <button id="back-top" class="back-top-btn" type="button">BACK TO TOP ↑</button>
     </footer>
 
   </div>
 
-  <!-- ==================== READING DRAWER ==================== -->
+  <!-- ==================== SLIDE-OVER CASE STUDY DRAWER ==================== -->
   <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
-  <aside id="drawer-sheet" class="drawer-sheet" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true">
-    <div class="drawer-header">
-      <span id="drawer-date" class="drawer-meta"></span>
-      <button id="drawer-close" class="drawer-close" type="button" aria-label="Close note">
-        Close <span class="mono" style="font-size:11px; color:var(--tertiary);">Esc</span>
-      </button>
+  <aside id="drawer-panel" class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true">
+    <div class="drawer-head">
+      <span id="drawer-code" class="drawer-code">ARCHITECTURE / 01</span>
+      <button id="drawer-close" class="drawer-close" type="button">CLOSE [ESC]</button>
     </div>
-    <div class="drawer-body">
-      <h3 id="drawer-title" class="drawer-title"></h3>
-      <div id="drawer-prose" class="drawer-prose"></div>
-    </div>
+    <div class="drawer-content" id="drawer-content"></div>
   </aside>
 
   <script>
     (function () {
       'use strict';
 
-      /* -----------------------------------------------------------------------
-       * 1. LIVE GURUGRAM (IST) CLOCK
-       * --------------------------------------------------------------------- */
-      function updateISTClock() {
-        var el = document.getElementById('ist-clock');
-        if (!el) return;
+      /* =======================================================================
+       * CONFIGURATION CONSTANTS
+       * ===================================================================== */
+      const CONTACT_EMAIL = 'priyansh@priyanshtripathi.tech';
+      const FORMSPREE_ENDPOINT = ''; // Optional: paste your Formspree or Web3Forms endpoint here for silent POST
+
+      /* =======================================================================
+       * SHARED CLIPBOARD HELPER (Clipboard API + iframe-safe textarea fallback)
+       * ===================================================================== */
+      function copyToClipboard(text) {
+        return new Promise(function (resolve) {
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            navigator.clipboard.writeText(text).then(function () {
+              resolve(true);
+            }).catch(function () {
+              resolve(fallbackCopy(text));
+            });
+          } else {
+            resolve(fallbackCopy(text));
+          }
+        });
+      }
+
+      function fallbackCopy(text) {
         try {
-          var now = new Date();
-          var formatter = new Intl.DateTimeFormat('en-GB', {
-            timeZone: 'Asia/Kolkata',
-            hour: '2-digit',
-            minute: '2-digit',
-            hour12: false
-          });
-          el.textContent = formatter.format(now) + ' IST';
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          ta.setSelectionRange(0, text.length);
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          return ok;
         } catch (e) {
-          el.textContent = 'IST';
+          return false;
         }
       }
 
-      updateISTClock();
-      setInterval(updateISTClock, 15000);
-
-      /* -----------------------------------------------------------------------
-       * 2. THEME TOGGLE (PERSISTED IN LOCALSTORAGE)
-       * --------------------------------------------------------------------- */
-      var themeBtn = document.getElementById('theme-toggle');
-      if (themeBtn) {
-        themeBtn.addEventListener('click', function () {
-          var current = document.documentElement.getAttribute('data-theme');
-          var next = current === 'dark' ? 'light' : 'dark';
-          document.documentElement.setAttribute('data-theme', next);
+      /* =======================================================================
+       * MODULE 1: THEME TOGGLE & LIVE IST CLOCK
+       * ===================================================================== */
+      function initHeaderUtilities() {
+        var clockEl = document.getElementById('ist-clock');
+        function tickIST() {
+          if (!clockEl) return;
           try {
-            localStorage.setItem('priyansh_theme', next);
+            var fmt = new Intl.DateTimeFormat('en-GB', {
+              timeZone: 'Asia/Kolkata',
+              hour: '2-digit',
+              minute: '2-digit',
+              second: '2-digit',
+              hour12: false
+            });
+            clockEl.textContent = fmt.format(new Date()) + ' IST';
           } catch (e) {
-            // Ignore storage errors in restricted environments
+            clockEl.textContent = 'IST';
           }
-        });
+        }
+        tickIST();
+        setInterval(tickIST, 1000);
+
+        var themeBtn = document.getElementById('theme-toggle');
+        var themeLbl = document.getElementById('theme-label');
+
+        function syncThemeLabel() {
+          var isDark = document.documentElement.getAttribute('data-theme') !== 'light';
+          if (themeLbl) themeLbl.textContent = isDark ? 'LIGHT' : 'DARK';
+        }
+        syncThemeLabel();
+
+        if (themeBtn) {
+          themeBtn.addEventListener('click', function () {
+            var current = document.documentElement.getAttribute('data-theme');
+            var next = current === 'light' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', next);
+            syncThemeLabel();
+            try { localStorage.setItem('pt_atelier_theme', next); } catch (e) {}
+          });
+        }
+
+        var backTop = document.getElementById('back-top');
+        if (backTop) {
+          backTop.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        }
+
+        if ('IntersectionObserver' in window) {
+          var navItems = document.querySelectorAll('.nav-item');
+          var spyObs = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                var id = entry.target.getAttribute('id');
+                navItems.forEach(function (link) {
+                  link.classList.toggle('is-active', link.getAttribute('href') === '#' + id);
+                });
+              }
+            });
+          }, { rootMargin: '-35% 0px -55% 0px' });
+
+          ['lab', 'work', 'stack', 'experience', 'contact'].forEach(function (id) {
+            var sec = document.getElementById(id);
+            if (sec) spyObs.observe(sec);
+          });
+        }
       }
 
-      /* -----------------------------------------------------------------------
-       * 3. CLICK-TO-COPY EMAIL (IFRAME-SAFE EXECCOMMAND)
-       * --------------------------------------------------------------------- */
-      var emailBtn = document.getElementById('copy-email');
-      var emailAddress = 'priyanshtripathi007@gmail.com';
-      var copyTimer = null;
+      /* =======================================================================
+       * MODULE 2: INTERACTIVE 3-MODE ENGINEERING LAB
+       * ===================================================================== */
+      function initEngineeringLab() {
+        var labTabs = document.querySelectorAll('.lab-tab');
+        var labPanes = {
+          fdc3: document.getElementById('pane-fdc3'),
+          grid: document.getElementById('pane-grid'),
+          vector: document.getElementById('pane-vector')
+        };
+        var activeLab = 'fdc3';
 
-      if (emailBtn) {
-        emailBtn.addEventListener('click', function () {
-          try {
-            var ta = document.createElement('textarea');
-            ta.value = emailAddress;
-            ta.setAttribute('readonly', '');
-            ta.style.position = 'fixed';
-            ta.style.top = '-9999px';
-            document.body.appendChild(ta);
-            ta.select();
-            ta.setSelectionRange(0, emailAddress.length);
-            document.execCommand('copy');
-            document.body.removeChild(ta);
-          } catch (e) {
-            // Fallback silently if copy is blocked
-          }
+        /* --- Vector Field Setup --- */
+        var vectorWrap = document.getElementById('vector-wrap');
+        var vectorCanvas = document.getElementById('vector-canvas');
+        var vectorCoords = document.getElementById('vector-coords');
+        var vCtx = vectorCanvas ? vectorCanvas.getContext('2d') : null;
+        var pointer = { x: -999, y: -999, active: false };
+        var vW = 0, vH = 0;
 
-          emailBtn.textContent = 'Copied';
-          emailBtn.classList.add('is-copied');
-          clearTimeout(copyTimer);
-          copyTimer = setTimeout(function () {
-            emailBtn.textContent = emailAddress;
-            emailBtn.classList.remove('is-copied');
-          }, 1800);
+        function resizeVectorCanvas() {
+          if (!vectorCanvas || !vectorWrap || !vCtx) return;
+          var rect = vectorWrap.getBoundingClientRect();
+          if (rect.width === 0 || rect.height === 0) return;
+          var dpr = Math.min(window.devicePixelRatio || 1, 2);
+          vW = rect.width;
+          vH = rect.height;
+          vectorCanvas.width = Math.floor(vW * dpr);
+          vectorCanvas.height = Math.floor(vH * dpr);
+          vCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        labTabs.forEach(function (tab) {
+          tab.addEventListener('click', function () {
+            var target = tab.getAttribute('data-lab');
+            activeLab = target;
+            labTabs.forEach(function (t) {
+              var match = t === tab;
+              t.classList.toggle('is-active', match);
+              t.setAttribute('aria-selected', String(match));
+            });
+            Object.keys(labPanes).forEach(function (key) {
+              if (labPanes[key]) labPanes[key].classList.toggle('is-active', key === target);
+            });
+            if (target === 'vector') resizeVectorCanvas();
+          });
         });
+
+        /* --- Tab 1: FDC3 Bus Simulator --- */
+        var INSTRUMENTS = {
+          NVDA: { name: 'NVIDIA Corp · NASDAQ', bid: 142.78, ask: 142.82 },
+          AAPL: { name: 'Apple Inc · NASDAQ', bid: 229.43, ask: 229.47 },
+          MSFT: { name: 'Microsoft · NASDAQ', bid: 438.10, ask: 438.15 },
+          INFY: { name: 'Infosys Ltd · NSE/NYSE', bid: 22.62, ask: 22.66 },
+          TCS:  { name: 'Tata Consultancy · NSE', bid: 48.88, ask: 48.92 }
+        };
+
+        var currentChannel = 'red';
+        var currentChannelColor = '#FF4D1A';
+        var chBtns = document.querySelectorAll('.ch-btn');
+        var pill1 = document.getElementById('ch-pill-1');
+        var pill2 = document.getElementById('ch-pill-2');
+        var busPulse = document.getElementById('bus-pulse');
+        var orderTicket = document.getElementById('order-ticket');
+        var fdc3Log = document.getElementById('fdc3-log');
+
+        chBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            currentChannel = btn.getAttribute('data-ch');
+            currentChannelColor = btn.getAttribute('data-color');
+            chBtns.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+            if (pill1) pill1.style.backgroundColor = currentChannelColor;
+            if (pill2) pill2.style.backgroundColor = currentChannelColor;
+            if (busPulse) busPulse.setAttribute('fill', currentChannelColor);
+          });
+        });
+
+        function animateBusPulse() {
+          if (!busPulse) return;
+          var start = performance.now();
+          var duration = 260;
+          function step(now) {
+            var p = Math.min((now - start) / duration, 1);
+            busPulse.setAttribute('cx', String(4 + p * 36));
+            busPulse.setAttribute('opacity', p < 1 ? '1' : '0');
+            if (p < 1) requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+        }
+
+        document.querySelectorAll('#fdc3-tickers .ticker-row').forEach(function (row) {
+          row.addEventListener('click', function () {
+            var sym = row.getAttribute('data-sym');
+            var data = INSTRUMENTS[sym];
+            if (!data) return;
+
+            document.querySelectorAll('#fdc3-tickers .ticker-row').forEach(function (r) {
+              r.classList.toggle('is-selected', r === row);
+            });
+
+            animateBusPulse();
+
+            var symEl = document.getElementById('ot-sym');
+            var nameEl = document.getElementById('ot-name');
+            var bidEl = document.getElementById('ot-bid');
+            var askEl = document.getElementById('ot-ask');
+            var sprdEl = document.getElementById('ot-spread');
+            var latEl = document.getElementById('ot-latency');
+
+            if (symEl) symEl.textContent = sym;
+            if (nameEl) nameEl.textContent = data.name;
+            if (bidEl) bidEl.textContent = data.bid.toFixed(2);
+            if (askEl) askEl.textContent = data.ask.toFixed(2);
+            if (sprdEl) sprdEl.textContent = 'SPRD ' + (data.ask - data.bid).toFixed(2);
+            if (latEl) latEl.textContent = (0.2 + Math.random() * 0.4).toFixed(1) + 'ms';
+
+            if (orderTicket) {
+              orderTicket.classList.add('is-flash');
+              setTimeout(function () { orderTicket.classList.remove('is-flash'); }, 220);
+            }
+
+            if (fdc3Log) {
+              var line = document.createElement('div');
+              line.className = 'fdc3-log-line';
+              line.innerHTML = '<strong>fdc3.broadcast</strong>({ type: "fdc3.instrument", id: { ticker: "' + sym + '" }, channel: "' + currentChannel + '" })';
+              fdc3Log.insertBefore(line, fdc3Log.firstChild);
+              while (fdc3Log.children.length > 4) fdc3Log.removeChild(fdc3Log.lastChild);
+            }
+          });
+        });
+
+        /* --- Tab 2: Live High-Frequency Grid --- */
+        var gridRows = [
+          { sym: 'NVDA', price: 142.80, delta: 2.41, vol: 48200, flash: '' },
+          { sym: 'AAPL', price: 229.45, delta: 0.84, vol: 31900, flash: '' },
+          { sym: 'MSFT', price: 438.12, delta: -0.35, vol: 22450, flash: '' },
+          { sym: 'INFY', price: 22.64,  delta: 1.18, vol: 19800, flash: '' },
+          { sym: 'TCS',  price: 48.90,  delta: -0.62, vol: 14600, flash: '' },
+          { sym: 'GOOG', price: 181.30, delta: 1.54, vol: 27100, flash: '' }
+        ];
+        var gridSortKey = 'sym';
+        var gridSortAsc = true;
+        var gridRunning = true;
+        var gridBody = document.getElementById('live-grid-body');
+        var gridToggle = document.getElementById('grid-toggle');
+        var gridUpsEl = document.getElementById('grid-ups');
+        var gridSortLbl = document.getElementById('grid-sort-lbl');
+
+        function renderGrid() {
+          if (!gridBody) return;
+          var sorted = gridRows.slice().sort(function (a, b) {
+            var vA = a[gridSortKey];
+            var vB = b[gridSortKey];
+            if (typeof vA === 'string') return gridSortAsc ? vA.localeCompare(vB) : vB.localeCompare(vA);
+            return gridSortAsc ? vA - vB : vB - vA;
+          });
+
+          gridBody.innerHTML = sorted.map(function (r) {
+            var deltaCls = r.delta >= 0 ? 'delta-pos' : 'delta-neg';
+            var sign = r.delta >= 0 ? '+' : '';
+            return '<tr>' +
+              '<td><strong>' + r.sym + '</strong></td>' +
+              '<td class="num ' + r.flash + '">' + r.price.toFixed(2) + '</td>' +
+              '<td class="num ' + deltaCls + '">' + sign + r.delta.toFixed(2) + '%</td>' +
+              '<td class="num">' + (r.vol / 1000).toFixed(1) + 'K</td>' +
+            '</tr>';
+          }).join('');
+        }
+
+        document.querySelectorAll('.live-table th[data-sort]').forEach(function (th) {
+          th.addEventListener('click', function () {
+            var key = th.getAttribute('data-sort');
+            if (gridSortKey === key) gridSortAsc = !gridSortAsc;
+            else { gridSortKey = key; gridSortAsc = true; }
+            if (gridSortLbl) gridSortLbl.textContent = key.toUpperCase();
+            renderGrid();
+          });
+        });
+
+        if (gridToggle) {
+          gridToggle.addEventListener('click', function () {
+            gridRunning = !gridRunning;
+            gridToggle.textContent = gridRunning ? 'PAUSE STREAM' : 'RESUME STREAM';
+            if (gridUpsEl) gridUpsEl.textContent = gridRunning ? '24' : '0';
+          });
+        }
+
+        renderGrid();
+        setInterval(function () {
+          if (!gridRunning || activeLab !== 'grid') return;
+          gridRows.forEach(function (r) { r.flash = ''; });
+          var idx = Math.floor(Math.random() * gridRows.length);
+          var move = (Math.random() - 0.48) * 0.45;
+          gridRows[idx].price = Math.max(1, gridRows[idx].price + move);
+          gridRows[idx].delta = +(gridRows[idx].delta + move * 0.12).toFixed(2);
+          gridRows[idx].vol += Math.floor(Math.random() * 220);
+          gridRows[idx].flash = move >= 0 ? 'cell-up' : 'cell-down';
+          if (gridUpsEl) gridUpsEl.textContent = String(18 + Math.floor(Math.random() * 14));
+          renderGrid();
+        }, 280);
+
+        /* --- Tab 3: Vector Field Canvas --- */
+        if (vectorCanvas) {
+          function updatePointer(clientX, clientY) {
+            var rect = vectorCanvas.getBoundingClientRect();
+            pointer.x = clientX - rect.left;
+            pointer.y = clientY - rect.top;
+            pointer.active = true;
+            if (vectorCoords) {
+              vectorCoords.textContent = 'X: ' + String(Math.round(pointer.x)).padStart(3, '0') + ' · Y: ' + String(Math.round(pointer.y)).padStart(3, '0');
+            }
+          }
+          vectorCanvas.addEventListener('mousemove', function (e) { updatePointer(e.clientX, e.clientY); });
+          vectorCanvas.addEventListener('mouseleave', function () { pointer.active = false; });
+          vectorCanvas.addEventListener('touchmove', function (e) {
+            if (e.touches[0]) updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+          }, { passive: true });
+        }
+
+        function drawVectorField(time) {
+          requestAnimationFrame(drawVectorField);
+          if (activeLab !== 'vector' || !vCtx || vW === 0) return;
+
+          var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+          vCtx.clearRect(0, 0, vW, vH);
+
+          var gap = 24;
+          var cols = Math.floor(vW / gap);
+          var rows = Math.floor(vH / gap);
+          var offsetX = (vW - (cols - 1) * gap) / 2;
+          var offsetY = (vH - (rows - 1) * gap) / 2;
+
+          for (var r = 0; r < rows; r++) {
+            for (var c = 0; c < cols; c++) {
+              var x = offsetX + c * gap;
+              var y = offsetY + r * gap;
+              var dx = pointer.active ? pointer.x - x : Math.cos(time * 0.001 + c * 0.3) * 40;
+              var dy = pointer.active ? pointer.y - y : Math.sin(time * 0.001 + r * 0.3) * 40;
+              var dist = Math.hypot(dx, dy);
+              var angle = Math.atan2(dy, dx);
+              var near = pointer.active && dist < 110;
+              var len = near ? 10 : 6.5;
+
+              vCtx.save();
+              vCtx.translate(x, y);
+              vCtx.rotate(angle);
+              vCtx.beginPath();
+              vCtx.moveTo(-len * 0.5, 0);
+              vCtx.lineTo(len * 0.5, 0);
+              vCtx.strokeStyle = near
+                ? '#FF4D1A'
+                : (isLight ? 'rgba(17,18,20,0.28)' : 'rgba(244,243,239,0.24)');
+              vCtx.lineWidth = near ? 1.8 : 1.1;
+              vCtx.stroke();
+              vCtx.restore();
+            }
+          }
+        }
+        window.addEventListener('resize', resizeVectorCanvas);
+        requestAnimationFrame(drawVectorField);
       }
 
-      /* -----------------------------------------------------------------------
-       * 4. EXPANDABLE SELECTED WORK ACCORDION ROWS
-       * --------------------------------------------------------------------- */
-      var workItems = document.querySelectorAll('.work-item');
-      workItems.forEach(function (item) {
-        var trigger = item.querySelector('.work-trigger');
-        if (!trigger) return;
+      /* =======================================================================
+       * MODULE 3: SELECTED WORK CATEGORY FILTERS (DYNAMIC COUNTS + LIVE READOUT)
+       * ===================================================================== */
+      function initWorkFilters() {
+        var filterBar = document.getElementById('work-filter-bar');
+        var workGrid = document.getElementById('work-grid');
+        var statusEl = document.getElementById('work-filter-status');
+        if (!filterBar || !workGrid) return;
 
-        trigger.addEventListener('click', function () {
-          var isOpen = item.classList.contains('is-open');
+        var buttons = Array.prototype.slice.call(filterBar.querySelectorAll('.filter-btn'));
+        var cards = Array.prototype.slice.call(workGrid.querySelectorAll('.project-card'));
+        var total = cards.length;
 
-          // Close other open rows for a clean, focused reading rhythm
-          workItems.forEach(function (other) {
-            if (other !== item && other.classList.contains('is-open')) {
-              other.classList.remove('is-open');
-              var otherBtn = other.querySelector('.work-trigger');
-              if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+        function cardMatches(card, filter) {
+          if (filter === 'all') return true;
+          var raw = (card.getAttribute('data-categories') || '').trim();
+          var tokens = raw.split(/\s+/);
+          return tokens.indexOf(filter) !== -1;
+        }
+
+        // Compute exact counts from DOM on load
+        var labels = {
+          all: 'All',
+          systems: 'FinTech & Systems',
+          product: 'Product & Fullstack',
+          backend: 'Backend & Infra'
+        };
+
+        buttons.forEach(function (btn) {
+          var filter = btn.getAttribute('data-filter');
+          var count = cards.filter(function (c) { return cardMatches(c, filter); }).length;
+          var padded = String(count).padStart(2, '0');
+          if (labels[filter]) {
+            btn.textContent = labels[filter] + ' [' + padded + ']';
+          }
+        });
+
+        function applyFilter(filter) {
+          var shown = 0;
+
+          buttons.forEach(function (b) {
+            var active = b.getAttribute('data-filter') === filter;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-pressed', String(active));
+          });
+
+          cards.forEach(function (card) {
+            var match = cardMatches(card, filter);
+            if (match) {
+              shown++;
+              card.hidden = false;
+              card.classList.remove('is-entering');
+              // Trigger crisp reveal animation
+              void card.offsetWidth;
+              card.classList.add('is-entering');
+            } else {
+              card.hidden = true;
+              card.classList.remove('is-entering');
             }
           });
 
-          item.classList.toggle('is-open', !isOpen);
-          trigger.setAttribute('aria-expanded', String(!isOpen));
-        });
-      });
-
-      /* -----------------------------------------------------------------------
-       * 5. ENGINEERING NOTES SLIDE-OVER READING DRAWER
-       * --------------------------------------------------------------------- */
-      var NOTES = {
-        'dotnet-migration': {
-          title: 'Refactoring .NET Framework 4.8 & WCF to .NET 6 without breaking clients',
-          date: 'Aug 2025',
-          html:
-            '<p>Big-bang rewrites almost always stall in production financial systems. When migrating legacy .NET Framework 4.8 services and WCF endpoints to .NET 6, the safest path is a strict strangler-fig boundary that preserves wire contracts while moving internals piece by piece.</p>' +
-            '<h4>Contract Parity First</h4>' +
-            '<p>Before touching business logic, we isolated shared DTOs and serialization quirks—especially WCF <code>DataContract</code> defaults and nullable DateTime handling—into a neutral contract layer. Automated snapshot tests against live payloads caught subtle JSON/XML drift early.</p>' +
-            '<h4>Replacing Duplex WCF with SignalR</h4>' +
-            '<p>Duplex WCF callbacks were the primary source of dropped connections and thread exhaustion. Moving push notifications to ASP.NET Core <code>SignalR</code> hubs with typed client proxies gave us predictable reconnection behavior, backpressure control, and cleaner telemetry in Azure.</p>' +
-            '<h4>Rollout</h4>' +
-            '<p>Routing traffic incrementally per workspace let us verify latency and memory profiles under real market open load before retiring the old hosts.</p>'
-        },
-        'ag-grid-perf': {
-          title: 'Keeping AG Grid smooth under high-frequency financial updates',
-          date: 'May 2025',
-          html:
-            '<p>Rendering thousands of live portfolio rows inside an OpenFin window quickly exposes every unnecessary React render. The biggest performance wins came from treating the grid as an imperative high-throughput engine rather than a standard React list.</p>' +
-            '<h4>Async Transaction Batching</h4>' +
-            '<p>Instead of pushing every SignalR tick through Redux and re-binding <code>rowData</code>, we routed live updates directly into <code>applyTransactionAsync</code> with a short batch window (50–100ms). Frame drops vanished immediately.</p>' +
-            '<h4>Stable References &amp; Cell Renderers</h4>' +
-            '<p>Defining <code>columnDefs</code> and custom cell renderers outside render cycles—or strictly memoized—prevented AG Grid from tearing down DOM nodes on parent state changes. Where possible, we replaced React cell components with lightweight string value formatters and CSS class rules.</p>' +
-            '<h4>OpenFin Memory Discipline</h4>' +
-            '<p>Multi-window desktop layouts multiply memory leaks fast. Explicitly unsubscribing FDC3 context listeners and SignalR handlers on window unload kept long-running trading sessions flat.</p>'
-        },
-        'vercel-migration': {
-          title: 'Moving an e-commerce stack off Supabase/Lovable to Vercel',
-          date: 'Nov 2025',
-          html:
-            '<p>Prototyping Clothing Devta on Lovable and Supabase was great for getting the first storefront live quickly, but as custom checkout flows, Razorpay webhooks, and AI try-on pipelines grew, we needed tighter control over API routing and cold-start latency.</p>' +
-            '<h4>Owning the API Boundary</h4>' +
-            '<p>Moving to Vercel let us colocate lightweight serverless API routes directly alongside the frontend. Payment verification for Razorpay and Paytm now runs through deterministic, version-controlled endpoints with strict HMAC signature checks rather than scattered edge functions.</p>' +
-            '<h4>Shopify as the Single Source of Truth</h4>' +
-            '<p>Instead of duplicating product catalog state in a secondary database, we simplified the architecture so Shopify owns inventory and fulfillment while Vercel handles storefront caching, custom routing, and media generation orchestration.</p>' +
-            '<h4>Result</h4>' +
-            '<p>Deployments dropped to under a minute, debugging webhook failures became straightforward, and page transitions felt noticeably snappier on mobile networks.</p>'
+          if (statusEl) {
+            statusEl.textContent = 'Showing ' + shown + ' of ' + total + ' projects';
+          }
         }
-      };
 
-      var backdrop = document.getElementById('drawer-backdrop');
-      var sheet = document.getElementById('drawer-sheet');
-      var closeBtn = document.getElementById('drawer-close');
-      var drawerTitle = document.getElementById('drawer-title');
-      var drawerDate = document.getElementById('drawer-date');
-      var drawerProse = document.getElementById('drawer-prose');
-      var lastFocusedEl = null;
+        buttons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            applyFilter(btn.getAttribute('data-filter'));
+          });
+        });
 
-      function openDrawer(noteKey) {
-        var note = NOTES[noteKey];
-        if (!note || !sheet || !backdrop) return;
-
-        lastFocusedEl = document.activeElement;
-        drawerTitle.textContent = note.title;
-        drawerDate.textContent = note.date;
-        drawerProse.innerHTML = note.html;
-
-        backdrop.classList.add('is-open');
-        sheet.classList.add('is-open');
-        backdrop.setAttribute('aria-hidden', 'false');
-        sheet.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
-
-        setTimeout(function () {
-          if (closeBtn) closeBtn.focus();
-        }, 40);
+        applyFilter('all');
       }
 
-      function closeDrawer() {
-        if (!sheet || !backdrop) return;
-        backdrop.classList.remove('is-open');
-        sheet.classList.remove('is-open');
-        backdrop.setAttribute('aria-hidden', 'true');
-        sheet.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
+      /* =======================================================================
+       * MODULE 4: SLIDE-OVER CASE STUDY DRAWER
+       * ===================================================================== */
+      function initCaseStudyDrawer() {
+        var CASE_STUDIES = {
+          interop: {
+            code: 'ARCHITECTURE / 01 · FINTECH & SYSTEMS',
+            title: 'Financial Desktop Interop Suite',
+            metrics: [
+              { val: '< 1ms', lbl: 'FDC3 Context Sync' },
+              { val: '60 FPS', lbl: 'AG Grid Tick Rate' },
+              { val: 'Multi-Win', lbl: 'OpenFin Workspace' }
+            ],
+            problem: 'Institutional traders operated across fragmented desktop windows, manually re-typing symbols between blotters, risk views, and order tickets while suffering UI freezes during market-open bursts.',
+            diagram: '<svg viewBox="0 0 520 110" fill="none"><rect x="10" y="20" width="135" height="70" rx="3" stroke="var(--border-strong)" fill="var(--bg)"/><text x="77" y="52" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono" font-size="9">OPENFIN + REACT</text><text x="77" y="68" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono" font-size="7.5">AG GRID · REDUX</text><path d="M145 55 H195" stroke="var(--accent)" stroke-width="1.5"/><rect x="195" y="26" width="130" height="58" rx="3" stroke="var(--accent)" fill="var(--accent-soft)"/><text x="260" y="58" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono" font-size="9">FDC3 BUS</text><path d="M325 55 H375" stroke="var(--accent)" stroke-width="1.5"/><rect x="375" y="20" width="135" height="70" rx="3" stroke="var(--border-strong)" fill="var(--bg)"/><text x="442" y="52" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono" font-size="9">ORDER / RISK</text><text x="442" y="68" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono" font-size="7.5">C# .NET BACKEND</text></svg>',
+            decisions: [
+              'Standardized cross-window messaging on FDC3 color channels inside OpenFin so selecting a ticker syncs all linked modules instantly.',
+              'Routed live market ticks directly into AG Grid applyTransactionAsync batches to bypass React reconciliation overhead.',
+              'Enforced strict TypeScript contracts for FDC3 context payloads and Redux state slices.'
+            ],
+            stack: ['OpenFin', 'FDC3', 'React', 'TypeScript', 'Redux', 'AG Grid Enterprise', 'C# .NET']
+          },
+          migration: {
+            code: 'ARCHITECTURE / 02 · BACKEND & INFRA',
+            title: 'Legacy .NET 4.8 to .NET Core 6 Migration & Azure CI',
+            metrics: [
+              { val: '.NET 6', lbl: 'Target Runtime' },
+              { val: 'SignalR', lbl: 'Replaced WCF' },
+              { val: 'Azure CI', lbl: 'Automated Builds' }
+            ],
+            problem: 'Legacy .NET Framework 4.8 duplex WCF services suffered from brittle callback channels, Windows-only hosting constraints, and slow manual release cycles.',
+            diagram: '<svg viewBox="0 0 520 110" fill="none"><rect x="10" y="24" width="125" height="62" rx="3" stroke="var(--border)" stroke-dasharray="4 3" fill="var(--bg)"/><text x="72" y="58" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono" font-size="9">.NET 4.8 WCF</text><path d="M135 55 H190" stroke="var(--accent)" stroke-width="1.5"/><rect x="190" y="20" width="140" height="70" rx="3" stroke="var(--accent)" fill="var(--accent-soft)"/><text x="260" y="52" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono" font-size="9">.NET CORE 6</text><text x="260" y="68" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono" font-size="7.5">SIGNALR · SQL</text><path d="M330 55 H380" stroke="var(--accent)" stroke-width="1.5"/><rect x="380" y="24" width="130" height="62" rx="3" stroke="var(--border-strong)" fill="var(--bg)"/><text x="445" y="58" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono" font-size="9">AZURE DEVOPS CI</text></svg>',
+            decisions: [
+              'Executed a strangler-fig migration from .NET Framework 4.8 WCF to .NET Core 6 REST & SignalR hubs with contract parity tests.',
+              'Optimized SQL Server stored procedures and indexing for high-concurrency read/write financial workloads.',
+              'Migrated legacy build scripts into reproducible Azure DevOps CI pipelines.'
+            ],
+            stack: ['C# .NET Core 6', 'SignalR', 'WCF Modernization', 'SQL Server', 'Azure DevOps CI']
+          },
+          devta: {
+            code: 'ARCHITECTURE / 03 · PRODUCT & FULLSTACK',
+            title: 'Clothing Devta — Headless E-Commerce & AI Try-On Platform',
+            metrics: [
+              { val: 'Vercel', lbl: 'Edge Hosting' },
+              { val: 'HMAC', lbl: 'Webhook Security' },
+              { val: 'AI Gen', lbl: 'Virtual Try-On' }
+            ],
+            problem: 'Needed a fast, brand-owned streetwear storefront with reliable Indian payment gateway verification (Razorpay & Paytm) and custom AI visual try-on capabilities.',
+            diagram: '<svg viewBox="0 0 520 110" fill="none"><rect x="10" y="20" width="135" height="70" rx="3" stroke="var(--border-strong)" fill="var(--bg)"/><text x="77" y="52" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono" font-size="9">REACT STOREFRONT</text><text x="77" y="68" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono" font-size="7.5">VERCEL EDGE</text><path d="M145 55 H195" stroke="var(--accent)" stroke-width="1.5"/><rect x="195" y="20" width="130" height="70" rx="3" stroke="var(--accent)" fill="var(--accent-soft)"/><text x="260" y="52" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono" font-size="9">API ROUTES</text><text x="260" y="68" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono" font-size="7.5">RAZORPAY · PAYTM</text><path d="M325 55 H375" stroke="var(--accent)" stroke-width="1.5"/><rect x="375" y="20" width="135" height="70" rx="3" stroke="var(--border-strong)" fill="var(--bg)"/><text x="442" y="52" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono" font-size="9">SHOPIFY + AI</text><text x="442" y="68" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono" font-size="7.5">TRY-ON PIPELINE</text></svg>',
+            decisions: [
+              'Decoupled storefront UX from Shopify inventory via Storefront APIs deployed on Vercel.',
+              'Implemented server-side HMAC signature verification for Razorpay and Paytm checkout webhooks.',
+              'Built asynchronous AI garment mockup and virtual try-on generation workflows.'
+            ],
+            stack: ['React', 'Vercel', 'Shopify API', 'Razorpay', 'Paytm', 'AI Mockup Pipelines']
+          },
+          devcache: {
+            code: 'ARCHITECTURE / 04 · PRODUCT & FULLSTACK',
+            title: 'DevCache & Connectify — Developer Tooling & Real-Time Apps',
+            metrics: [
+              { val: '0ms UI', lbl: 'Optimistic Cache' },
+              { val: 'Supabase', lbl: 'Realtime & SQL' },
+              { val: 'TypeScript', lbl: 'End-to-End Types' }
+            ],
+            problem: 'Built clean reference architectures for instant local developer caching (DevCache) and real-time networking primitives (Connectify) without heavy framework lock-in.',
+            diagram: '<svg viewBox="0 0 520 110" fill="none"><rect x="10" y="24" width="135" height="62" rx="3" stroke="var(--border-strong)" fill="var(--bg)"/><text x="77" y="58" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono" font-size="9">REACT + TS</text><path d="M145 55 H195" stroke="var(--accent)" stroke-width="1.5"/><rect x="195" y="24" width="130" height="62" rx="3" stroke="var(--accent)" fill="var(--accent-soft)"/><text x="260" y="58" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono" font-size="9">LOCAL CACHE</text><path d="M325 55 H375" stroke="var(--accent)" stroke-width="1.5"/><rect x="375" y="24" width="135" height="62" rx="3" stroke="var(--border-strong)" fill="var(--bg)"/><text x="442" y="58" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono" font-size="9">SUPABASE / SQL</text></svg>',
+            decisions: [
+              'Keyboard-first developer UX with optimistic local KV cache hydration for immediate interaction feedback.',
+              'Shared TypeScript schemas across client state, automated workflows, and relational SQL tables.'
+            ],
+            stack: ['TypeScript', 'React', 'Supabase', 'SQL', 'Automated Workflows']
+          }
+        };
 
-        if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
-          lastFocusedEl.focus();
+        var drawerBackdrop = document.getElementById('drawer-backdrop');
+        var drawerPanel = document.getElementById('drawer-panel');
+        var drawerCode = document.getElementById('drawer-code');
+        var drawerContent = document.getElementById('drawer-content');
+        var drawerClose = document.getElementById('drawer-close');
+        var lastFocus = null;
+
+        function openDrawer(key) {
+          var cs = CASE_STUDIES[key];
+          if (!cs || !drawerPanel || !drawerBackdrop || !drawerContent) return;
+          lastFocus = document.activeElement;
+          if (drawerCode) drawerCode.textContent = cs.code;
+
+          var metricsHtml = cs.metrics.map(function (m) {
+            return '<div class="drawer-metric-box"><div class="drawer-metric-val">' + m.val + '</div><div class="drawer-metric-lbl">' + m.lbl + '</div></div>';
+          }).join('');
+
+          drawerContent.innerHTML =
+            '<h3 id="drawer-title" class="drawer-title">' + cs.title + '</h3>' +
+            '<div class="drawer-metrics">' + metricsHtml + '</div>' +
+            '<div class="drawer-diagram">' + cs.diagram + '</div>' +
+            '<div class="drawer-sec-label">PROBLEM STATEMENT</div>' +
+            '<p class="drawer-text">' + cs.problem + '</p>' +
+            '<div class="drawer-sec-label">KEY ENGINEERING DECISIONS</div>' +
+            '<ul class="drawer-list">' + cs.decisions.map(function (d) { return '<li>' + d + '</li>'; }).join('') + '</ul>' +
+            '<div class="drawer-sec-label">TECH STACK</div>' +
+            '<div class="tag-list">' + cs.stack.map(function (t) { return '<span class="tech-tag">' + t + '</span>'; }).join('') + '</div>';
+
+          drawerBackdrop.classList.add('is-open');
+          drawerPanel.classList.add('is-open');
+          drawerBackdrop.setAttribute('aria-hidden', 'false');
+          drawerPanel.setAttribute('aria-hidden', 'false');
+          document.body.style.overflow = 'hidden';
+          if (drawerClose) drawerClose.focus();
+        }
+
+        function closeDrawer() {
+          if (!drawerPanel || !drawerBackdrop) return;
+          drawerBackdrop.classList.remove('is-open');
+          drawerPanel.classList.remove('is-open');
+          drawerBackdrop.setAttribute('aria-hidden', 'true');
+          drawerPanel.setAttribute('aria-hidden', 'true');
+          document.body.style.overflow = '';
+          if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+        }
+
+        document.querySelectorAll('.inspect-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            openDrawer(btn.getAttribute('data-case'));
+          });
+        });
+
+        if (drawerClose) drawerClose.addEventListener('click', closeDrawer);
+        if (drawerBackdrop) drawerBackdrop.addEventListener('click', closeDrawer);
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && drawerPanel && drawerPanel.classList.contains('is-open')) {
+            closeDrawer();
+          }
+        });
+      }
+
+      /* =======================================================================
+       * MODULE 5: INTERACTIVE 4-LAYER SYSTEMS MATRIX
+       * ===================================================================== */
+      function initSystemsMatrix() {
+        var LAYERS = {
+          frontend: {
+            title: '01 / Frontend & UI Architecture',
+            role: 'CLIENT RUNTIME · 60FPS UI',
+            items: [
+              { name: 'React', cat: 'UI Engine', note: 'Modular component systems for high-density financial workspaces and D2C storefronts.' },
+              { name: 'TypeScript', cat: 'Type System', note: 'Strict end-to-end contracts across UI state, FDC3 contexts, and API payloads.' },
+              { name: 'Redux', cat: 'State', note: 'Normalized client stores for predictable multi-pane trading workflows.' },
+              { name: 'AG Grid Enterprise', cat: 'Data Grid', note: 'High-frequency live portfolio grids using async transaction batching.' }
+            ]
+          },
+          interop: {
+            title: '02 / Desktop Interop & Real-Time',
+            role: 'MULTI-WINDOW · STREAMING',
+            items: [
+              { name: 'OpenFin', cat: 'Container', note: 'Multi-window financial desktop orchestration, layouts, and lifecycle discipline.' },
+              { name: 'FDC3', cat: 'Protocol', note: 'Standardized cross-app context broadcasting and intent routing on color channels.' },
+              { name: 'SignalR', cat: 'Streaming', note: 'Replaced duplex WCF callbacks with resilient WebSocket/SignalR push hubs.' },
+              { name: 'WCF Modernization', cat: 'Migration', note: 'Zero-regression contract parity when retiring legacy enterprise WCF endpoints.' }
+            ]
+          },
+          backend: {
+            title: '03 / Backend & Data Systems',
+            role: 'SERVICES · PERSISTENCE',
+            items: [
+              { name: 'C# / .NET Core 6', cat: 'Runtime', note: 'Refactored legacy .NET 4.8 services to modern high-throughput .NET Core APIs.' },
+              { name: 'SQL Server', cat: 'Database', note: 'Schema design, query optimization, and transactional financial data modeling.' },
+              { name: 'REST & Webhooks', cat: 'APIs', note: 'HMAC-verified payment webhooks (Razorpay, Paytm) and clean API boundaries.' },
+              { name: 'Supabase / Postgres', cat: 'Cloud DB', note: 'Realtime subscriptions, row-level security, and rapid fullstack persistence.' }
+            ]
+          },
+          infra: {
+            title: '04 / Infra, CI/CD & AI Tooling',
+            role: 'DELIVERY · AUTOMATION',
+            items: [
+              { name: 'Azure DevOps CI', cat: 'DevOps', note: 'Automated build, test, and deployment pipelines for enterprise .NET & React repos.' },
+              { name: 'Vercel Edge', cat: 'Hosting', note: 'Custom serverless API routing, edge caching, and fast production deployments.' },
+              { name: 'Playwright', cat: 'Automation', note: 'Deterministic headless browser workflows and end-to-end verification.' },
+              { name: 'AI Media & LLMs', cat: 'AI Tooling', note: 'Local LLM structured parsing and AI garment mockup & virtual try-on pipelines.' }
+            ]
+          }
+        };
+
+        var matrixDetail = document.getElementById('matrix-detail');
+        var layerBtns = document.querySelectorAll('.layer-btn');
+        if (!matrixDetail || !layerBtns.length) return;
+
+        function renderLayer(key) {
+          var data = LAYERS[key];
+          if (!data) return;
+          matrixDetail.innerHTML =
+            '<div class="matrix-detail-head">' +
+              '<h3 class="matrix-detail-title">' + data.title + '</h3>' +
+              '<span class="matrix-detail-role">' + data.role + '</span>' +
+            '</div>' +
+            '<div class="tech-cards-grid">' +
+              data.items.map(function (item) {
+                return '<div class="tech-card">' +
+                  '<div class="tech-card-head">' +
+                    '<span class="tech-card-name">' + item.name + '</span>' +
+                    '<span class="tech-card-cat">' + item.cat + '</span>' +
+                  '</div>' +
+                  '<p class="tech-card-note">' + item.note + '</p>' +
+                '</div>';
+              }).join('') +
+            '</div>';
+        }
+
+        layerBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var key = btn.getAttribute('data-layer');
+            layerBtns.forEach(function (b) {
+              var active = b === btn;
+              b.classList.toggle('is-active', active);
+              b.setAttribute('aria-selected', String(active));
+            });
+            renderLayer(key);
+          });
+        });
+
+        renderLayer('frontend');
+      }
+
+      /* =======================================================================
+       * MODULE 6: QUERY / CONTACT FORM & ONE-CLICK EMAIL COPY
+       * ===================================================================== */
+      function initContactForm() {
+        var emailDisplay = document.getElementById('contact-email-display');
+        if (emailDisplay) emailDisplay.textContent = CONTACT_EMAIL;
+
+        var copyEmailBtn = document.getElementById('copy-email-btn');
+        if (copyEmailBtn) {
+          copyEmailBtn.addEventListener('click', function () {
+            copyToClipboard(CONTACT_EMAIL).then(function () {
+              copyEmailBtn.textContent = 'Copied ✓';
+              copyEmailBtn.classList.add('is-copied');
+              setTimeout(function () {
+                copyEmailBtn.textContent = 'Copy Email';
+                copyEmailBtn.classList.remove('is-copied');
+              }, 2000);
+            });
+          });
+        }
+
+        var form = document.getElementById('contact-form');
+        var confirmPanel = document.getElementById('confirm-panel');
+        if (!form || !confirmPanel) return;
+
+        var nameInput = document.getElementById('q-name');
+        var emailInput = document.getElementById('q-email');
+        var typeSelect = document.getElementById('q-type');
+        var msgInput = document.getElementById('q-message');
+        var submitBtn = document.getElementById('q-submit');
+        var globalErr = document.getElementById('form-global-error');
+
+        var errName = document.getElementById('err-name');
+        var errEmail = document.getElementById('err-email');
+        var errType = document.getElementById('err-type');
+        var errMessage = document.getElementById('err-message');
+
+        var confirmBadge = document.getElementById('confirm-badge');
+        var confirmTitle = document.getElementById('confirm-title');
+        var confirmPreview = document.getElementById('confirm-preview');
+        var confirmMailtoBtn = document.getElementById('confirm-mailto-btn');
+        var confirmCopyBtn = document.getElementById('confirm-copy-btn');
+        var confirmResetBtn = document.getElementById('confirm-reset-btn');
+
+        var lastFormattedText = '';
+
+        function clearErrors() {
+          [nameInput, emailInput, typeSelect, msgInput].forEach(function (el) {
+            if (el) el.classList.remove('is-invalid');
+          });
+          [errName, errEmail, errType, errMessage, globalErr].forEach(function (el) {
+            if (el) el.textContent = '';
+          });
+        }
+
+        function validate() {
+          clearErrors();
+          var valid = true;
+          var name = nameInput.value.trim();
+          var email = emailInput.value.trim();
+          var type = typeSelect.value.trim();
+          var msg = msgInput.value.trim();
+          var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+          if (name.length < 2) {
+            nameInput.classList.add('is-invalid');
+            errName.textContent = 'Please enter your name (at least 2 characters).';
+            valid = false;
+          }
+          if (!emailRegex.test(email)) {
+            emailInput.classList.add('is-invalid');
+            errEmail.textContent = 'Please enter a valid email address.';
+            valid = false;
+          }
+          if (!type) {
+            typeSelect.classList.add('is-invalid');
+            errType.textContent = 'Please select an inquiry type.';
+            valid = false;
+          }
+          if (msg.length < 10) {
+            msgInput.classList.add('is-invalid');
+            errMessage.textContent = 'Please enter a message (at least 10 characters).';
+            valid = false;
+          }
+          return valid;
+        }
+
+        function showConfirmation(formatted, mailtoHref, sentViaApi) {
+          lastFormattedText = formatted;
+          if (confirmBadge) {
+            confirmBadge.textContent = sentViaApi ? '✓ Inquiry Dispatched Successfully' : '✓ Inquiry Prepared & Ready';
+          }
+          if (confirmTitle) {
+            confirmTitle.textContent = sentViaApi
+              ? 'Thanks! Your inquiry has been delivered.'
+              : 'Your inquiry is formatted and ready to send.';
+          }
+          if (confirmPreview) confirmPreview.textContent = formatted;
+          if (confirmMailtoBtn) confirmMailtoBtn.setAttribute('href', mailtoHref);
+
+          form.hidden = true;
+          confirmPanel.hidden = false;
+        }
+
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (!validate()) return;
+
+          var name = nameInput.value.trim();
+          var email = emailInput.value.trim();
+          var type = typeSelect.value.trim();
+          var msg = msgInput.value.trim();
+
+          var subject = '[' + type + '] Portfolio Inquiry from ' + name;
+          var formatted =
+            'To: ' + CONTACT_EMAIL + '\n' +
+            'From: ' + name + ' <' + email + '>\n' +
+            'Inquiry Type: ' + type + '\n\n' +
+            msg;
+
+          var mailtoHref = 'mailto:' + CONTACT_EMAIL +
+            '?subject=' + encodeURIComponent(subject) +
+            '&body=' + encodeURIComponent('From: ' + name + ' (' + email + ')\nInquiry Type: ' + type + '\n\n' + msg);
+
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Dispatching...';
+
+          if (FORMSPREE_ENDPOINT && FORMSPREE_ENDPOINT.trim() !== '') {
+            fetch(FORMSPREE_ENDPOINT, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+              body: JSON.stringify({ name: name, email: email, inquiryType: type, message: msg })
+            })
+              .then(function (res) {
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                showConfirmation(formatted, mailtoHref, true);
+              })
+              .catch(function () {
+                if (globalErr) globalErr.textContent = 'Network issue — prepared mailto fallback instead.';
+                showConfirmation(formatted, mailtoHref, false);
+              })
+              .finally(function () {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Send Inquiry →';
+              });
+          } else {
+            setTimeout(function () {
+              // Trigger mailto via hidden anchor click
+              try {
+                var a = document.createElement('a');
+                a.href = mailtoHref;
+                a.style.display = 'none';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+              } catch (err) {}
+
+              submitBtn.disabled = false;
+              submitBtn.textContent = 'Send Inquiry →';
+              showConfirmation(formatted, mailtoHref, false);
+            }, 300);
+          }
+        });
+
+        if (confirmCopyBtn) {
+          confirmCopyBtn.addEventListener('click', function () {
+            copyToClipboard(lastFormattedText).then(function () {
+              confirmCopyBtn.textContent = 'Copied ✓';
+              confirmCopyBtn.classList.add('is-copied');
+              setTimeout(function () {
+                confirmCopyBtn.textContent = 'Copy Inquiry Text';
+                confirmCopyBtn.classList.remove('is-copied');
+              }, 2000);
+            });
+          });
+        }
+
+        if (confirmResetBtn) {
+          confirmResetBtn.addEventListener('click', function () {
+            form.reset();
+            clearErrors();
+            confirmPanel.hidden = true;
+            form.hidden = false;
+            if (nameInput) nameInput.focus();
+          });
         }
       }
 
-      document.querySelectorAll('.note-trigger').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          openDrawer(btn.getAttribute('data-note'));
+      /* =======================================================================
+       * ISOLATED BOOTSTRAP ON DOMContentLoaded
+       * ===================================================================== */
+      document.addEventListener('DOMContentLoaded', function () {
+        var modules = [
+          initHeaderUtilities,
+          initEngineeringLab,
+          initWorkFilters,
+          initCaseStudyDrawer,
+          initSystemsMatrix,
+          initContactForm
+        ];
+        modules.forEach(function (initFn) {
+          try { initFn(); } catch (err) {
+            if (window.console && console.error) console.error('Module init error:', err);
+          }
         });
-      });
-
-      if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
-      if (backdrop) backdrop.addEventListener('click', closeDrawer);
-
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && sheet && sheet.classList.contains('is-open')) {
-          closeDrawer();
-        }
       });
     })();
   </script>
