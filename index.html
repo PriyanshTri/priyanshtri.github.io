@@ -3,12 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Priyansh Mani Tripathi — Fullstack Software Engineer</title>
-  <meta name="description" content="Priyansh Mani Tripathi — Fullstack Software Engineer based in Gurugram, India. Architecting financial desktop workspaces, high-throughput .NET backends, and high-craft web interfaces." />
-  <meta property="og:title" content="Priyansh Mani Tripathi — Fullstack Software Engineer" />
+  <title>Priyansh Mani Tripathi — Full Stack Engineer</title>
+  <meta name="description" content="Priyansh Mani Tripathi — Full Stack Engineer based in Gurugram, India. Architecting financial desktop workspaces, high-throughput .NET backends, and high-craft web interfaces." />
+  <meta property="og:title" content="Priyansh Mani Tripathi — Full Stack Engineer" />
   <meta property="og:description" content="Engineering resilient systems & high-craft web interfaces. React, TypeScript, C# .NET, OpenFin, FDC3, AG Grid." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://priyanshtripathi.tech" />
+  <meta property="og:url" content="https://priyanshtripathi.tech/" />
+  <meta property="og:site_name" content="Priyansh Mani Tripathi" />
+  <meta property="og:locale" content="en_IN" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Priyansh Mani Tripathi — Full Stack Engineer" />
+  <meta name="twitter:description" content="Engineering resilient systems & high-craft web interfaces. React, TypeScript, C# .NET, OpenFin, FDC3, AG Grid." />
+  <link rel="canonical" href="https://priyanshtripathi.tech/" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#090A0C" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F4F3EF" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23090A0C'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='28' font-weight='bold' fill='%23FF4D1A' text-anchor='middle'%3EPT%3C/text%3E%3C/svg%3E" />
 
   <!-- Google Fonts: Space Grotesk (Display), Inter (Body), JetBrains Mono (Telemetry) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -31,8 +40,8 @@
     /* =========================================================================
      * 1. DESIGN TOKENS — CARBON ATELIER (DARK) & DRAFTING PAPER (LIGHT)
      * ========================================================================= */
-    :root,
-    [data-theme="dark"] {
+    :root {
+      color-scheme: dark;
       --bg: #090A0C;
       --surface: #111317;
       --surface-2: #161920;
@@ -51,11 +60,12 @@
       --green-soft: rgba(34, 197, 94, 0.16);
       --blue: #3B82F6;
       --backdrop: rgba(4, 5, 7, 0.74);
-      --nav-bg: rgba(9, 10, 12, 0.88);
+      --nav-bg: rgba(9, 10, 12, 0.96);
       --shadow-drawer: -24px 0 64px rgba(0, 0, 0, 0.55);
     }
 
-    [data-theme="light"] {
+    :root[data-theme="light"] {
+      color-scheme: light;
       --bg: #F4F3EF;
       --surface: #FAF9F6;
       --surface-2: #EAE7DF;
@@ -74,7 +84,7 @@
       --green-soft: rgba(21, 128, 61, 0.14);
       --blue: #2563EB;
       --backdrop: rgba(17, 18, 20, 0.45);
-      --nav-bg: rgba(244, 243, 239, 0.9);
+      --nav-bg: rgba(244, 243, 239, 0.97);
       --shadow-drawer: -24px 0 64px rgba(17, 18, 20, 0.18);
     }
 
@@ -171,6 +181,11 @@
         border-left: none;
         border-right: none;
       }
+    }
+
+    /* Guide lines strike through text on narrow screens — hide them */
+    @media (max-width: 900px) {
+      .blueprint-shell { background-image: none; }
     }
 
     .section-block {
@@ -285,8 +300,8 @@
       z-index: 40;
       height: var(--nav-h);
       background-color: var(--nav-bg);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
     }
 
@@ -718,6 +733,7 @@
 
     .lab-tab {
       padding: 10px 8px;
+      white-space: nowrap;
       font-family: var(--font-mono);
       font-size: 10.5px;
       font-weight: 500;
@@ -751,6 +767,23 @@
     }
 
     .lab-pane.is-active { display: flex; }
+
+    @media (max-width: 520px) {
+      .lab-tab { padding: 10px 4px; font-size: 9.5px; letter-spacing: 0; }
+      .lab-hw-id { display: none; }
+    }
+
+    .lab-sim-tag {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 3px;
+      padding: 2px 6px;
+      white-space: nowrap;
+    }
 
     /* Lab Tab 1: FDC3 Bus Simulator */
     .fdc3-toolbar {
@@ -1186,6 +1219,31 @@
       color: #FFFFFF;
     }
 
+    .card-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .repo-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--accent);
+      padding: 7px 12px;
+      border: 1px solid var(--accent);
+      border-radius: var(--radius-sm);
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .repo-link:hover { background-color: var(--accent); color: #FFFFFF; }
+
+    .contact-note {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 14px;
+    }
+
     /* =========================================================================
      * 8. INTERACTIVE ARCHITECTURE MATRIX (03 / STACK)
      * ========================================================================= */
@@ -1319,7 +1377,7 @@
     .ledger-points li::before { content: '—'; position: absolute; left: 0; color: var(--accent); }
 
     /* =========================================================================
-     * 10. CONTACT & QUERY FORM (05 / INITIATE CONTACT)
+     * 10. CONTACT & QUERY FORM (05 / GET IN TOUCH)
      * ========================================================================= */
     .contact-grid {
       display: grid;
@@ -1718,7 +1776,7 @@
           <div>
             <div class="status-pill">
               <span class="pulse-dot" aria-hidden="true"></span>
-              <span>FULLSTACK ENGINEER · GURUGRAM, IN · 4+ YRS</span>
+              <span>FULL STACK ENGINEER · GURUGRAM, IN · 3+ YRS</span>
             </div>
 
             <h1 class="hero-headline">
@@ -1747,7 +1805,7 @@
 
           <div class="telemetry-strip">
             <div class="telemetry-cell">
-              <div class="telemetry-val">4+ YRS</div>
+              <div class="telemetry-val">3+ YRS</div>
               <div class="telemetry-lbl">Production Engineering</div>
             </div>
             <div class="telemetry-cell">
@@ -1768,6 +1826,7 @@
               <span class="lab-led" aria-hidden="true"></span>
               <span>INTERACTIVE ENGINEERING LAB</span>
             </div>
+            <span class="lab-sim-tag">SIMULATED DATA</span>
             <span class="lab-hw-id">MOD-PT01</span>
           </div>
 
@@ -1827,9 +1886,9 @@
                 </div>
 
                 <svg class="fdc3-bus-svg" viewBox="0 0 44 180" fill="none" aria-hidden="true">
-                  <line x1="0" y1="90" x2="44" y2="90" stroke="var(--border-strong)" stroke-width="1.5" stroke-dasharray="3 3" />
-                  <rect x="12" y="64" width="20" height="52" rx="3" fill="var(--surface-2)" stroke="var(--border-strong)" />
-                  <text x="22" y="93" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono" font-size="7" transform="rotate(-90 22 90)">BUS</text>
+                  <line x1="0" y1="90" x2="44" y2="90" stroke-width="1.5" stroke-dasharray="3 3" style="stroke:var(--border-strong)" />
+                  <rect x="12" y="64" width="20" height="52" rx="3" style="fill:var(--surface-2);stroke:var(--border-strong)" />
+                  <text x="22" y="93" text-anchor="middle" font-family="JetBrains Mono" font-size="7" transform="rotate(-90 22 90)" style="fill:var(--muted)">BUS</text>
                   <circle id="bus-pulse" cx="4" cy="90" r="3.5" fill="#FF4D1A" opacity="0" />
                 </svg>
 
@@ -1919,12 +1978,12 @@
         </div>
         <div class="work-controls">
           <div class="filter-bar" id="work-filter-bar" role="group" aria-label="Filter projects by category">
-            <button class="filter-btn is-active" data-filter="all" aria-pressed="true" type="button">All [04]</button>
+            <button class="filter-btn is-active" data-filter="all" aria-pressed="true" type="button">All [05]</button>
             <button class="filter-btn" data-filter="systems" aria-pressed="false" type="button">FinTech &amp; Systems [02]</button>
-            <button class="filter-btn" data-filter="product" aria-pressed="false" type="button">Product &amp; Fullstack [02]</button>
+            <button class="filter-btn" data-filter="product" aria-pressed="false" type="button">Product &amp; Full Stack [03]</button>
             <button class="filter-btn" data-filter="backend" aria-pressed="false" type="button">Backend &amp; Infra [01]</button>
           </div>
-          <div id="work-filter-status" class="filter-status" aria-live="polite">Showing 4 of 4 projects</div>
+          <div id="work-filter-status" class="filter-status" aria-live="polite">Showing 5 of 5 projects</div>
         </div>
       </div>
 
@@ -1935,22 +1994,22 @@
           <div class="project-visual">
             <span class="visual-tag">OPENFIN · FDC3 · AG GRID</span>
             <svg viewBox="0 0 420 170" fill="none" aria-label="Financial Desktop Interop Suite Schematic">
-              <rect x="14" y="20" width="160" height="130" rx="4" stroke="var(--border-strong)" fill="var(--surface)" />
-              <line x1="14" y1="38" x2="174" y2="38" stroke="var(--border)" />
-              <circle cx="24" cy="29" r="2.5" fill="var(--accent)" />
-              <text x="34" y="32" fill="var(--muted)" font-family="JetBrains Mono" font-size="7.5">OPENFIN WORKSPACE</text>
-              <rect x="24" y="48" width="140" height="44" rx="2" stroke="var(--border)" fill="var(--bg)" />
-              <text x="94" y="73" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono" font-size="8">AG GRID · 60FPS</text>
-              <rect x="24" y="102" width="140" height="36" rx="2" stroke="var(--accent)" fill="var(--accent-soft)" />
-              <text x="94" y="123" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono" font-size="8">FDC3 CONTEXT BUS</text>
-              <path d="M174 85 H238" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 3" />
-              <polygon points="238,81 246,85 238,89" fill="var(--accent)" />
-              <rect x="248" y="28" width="158" height="114" rx="4" stroke="var(--border-strong)" fill="var(--surface)" />
-              <text x="327" y="56" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono" font-size="8.5" font-weight="600">SYNCED MODULES</text>
-              <rect x="262" y="68" width="130" height="26" rx="2" stroke="var(--border)" fill="var(--bg)" />
-              <text x="327" y="84" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono" font-size="7.5">ORDER TICKET · RISK</text>
-              <rect x="262" y="102" width="130" height="26" rx="2" stroke="var(--border)" fill="var(--bg)" />
-              <text x="327" y="118" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono" font-size="7.5">REACT · TYPESCRIPT</text>
+              <rect x="14" y="20" width="160" height="130" rx="4" style="stroke:var(--border-strong);fill:var(--surface)" />
+              <line x1="14" y1="38" x2="174" y2="38" style="stroke:var(--border)" />
+              <circle cx="24" cy="29" r="2.5" style="fill:var(--accent)" />
+              <text x="34" y="32" font-family="JetBrains Mono" font-size="7.5" style="fill:var(--muted)">OPENFIN WORKSPACE</text>
+              <rect x="24" y="48" width="140" height="44" rx="2" style="stroke:var(--border);fill:var(--bg)" />
+              <text x="94" y="73" text-anchor="middle" font-family="JetBrains Mono" font-size="8" style="fill:var(--ink)">AG GRID · 60FPS</text>
+              <rect x="24" y="102" width="140" height="36" rx="2" style="stroke:var(--accent);fill:var(--accent-soft)" />
+              <text x="94" y="123" text-anchor="middle" font-family="JetBrains Mono" font-size="8" style="fill:var(--ink)">FDC3 CONTEXT BUS</text>
+              <path d="M174 85 H238" stroke-width="1.5" stroke-dasharray="4 3" style="stroke:var(--accent)" />
+              <polygon points="238,81 246,85 238,89" style="fill:var(--accent)" />
+              <rect x="248" y="28" width="158" height="114" rx="4" style="stroke:var(--border-strong);fill:var(--surface)" />
+              <text x="327" y="56" text-anchor="middle" font-family="JetBrains Mono" font-size="8.5" font-weight="600" style="fill:var(--ink)">SYNCED MODULES</text>
+              <rect x="262" y="68" width="130" height="26" rx="2" style="stroke:var(--border);fill:var(--bg)" />
+              <text x="327" y="84" text-anchor="middle" font-family="JetBrains Mono" font-size="7.5" style="fill:var(--muted)">ORDER TICKET · RISK</text>
+              <rect x="262" y="102" width="130" height="26" rx="2" style="stroke:var(--border);fill:var(--bg)" />
+              <text x="327" y="118" text-anchor="middle" font-family="JetBrains Mono" font-size="7.5" style="fill:var(--muted)">REACT · TYPESCRIPT</text>
             </svg>
           </div>
           <div class="project-body">
@@ -1961,7 +2020,7 @@
               </div>
               <h3 class="project-title">Financial Desktop Interop Suite</h3>
               <p class="project-desc">
-                Architected multi-window institutional trading workspaces using OpenFin, FDC3 color channels, React, TypeScript, and AG Grid Enterprise with sub-millisecond cross-window context syncing.
+                Architected multi-window institutional trading workspaces used by 50+ traders — OpenFin, FDC3 color channels, React, TypeScript, and AG Grid Enterprise with sub-millisecond cross-window context syncing.
               </p>
             </div>
             <div class="project-footer">
@@ -1982,19 +2041,19 @@
           <div class="project-visual">
             <span class="visual-tag">.NET CORE 6 · SIGNALR · AZURE CI</span>
             <svg viewBox="0 0 420 170" fill="none" aria-label="Legacy .NET 4.8 to .NET Core 6 Migration Schematic">
-              <rect x="14" y="42" width="110" height="86" rx="4" stroke="var(--border)" fill="var(--surface)" stroke-dasharray="4 3" />
-              <text x="69" y="78" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono" font-size="8.5">.NET 4.8</text>
-              <text x="69" y="94" text-anchor="middle" fill="var(--dim)" font-family="JetBrains Mono" font-size="7.5">LEGACY WCF</text>
-              <path d="M124 85 H166" stroke="var(--accent)" stroke-width="1.5" />
-              <polygon points="166,81 174,85 166,89" fill="var(--accent)" />
-              <rect x="176" y="34" width="116" height="102" rx="4" stroke="var(--accent)" fill="var(--accent-soft)" />
-              <text x="234" y="72" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono" font-size="9" font-weight="600">.NET CORE 6</text>
-              <text x="234" y="90" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono" font-size="7.5">SIGNALR HUBS</text>
-              <text x="234" y="106" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono" font-size="7">SQL SERVER</text>
-              <path d="M292 85 H322" stroke="var(--border-strong)" stroke-width="1.5" />
-              <rect x="324" y="46" width="82" height="78" rx="4" stroke="var(--border-strong)" fill="var(--surface)" />
-              <text x="365" y="82" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono" font-size="8">AZURE CI</text>
-              <text x="365" y="97" text-anchor="middle" fill="var(--green)" font-family="JetBrains Mono" font-size="7">AUTOMATED</text>
+              <rect x="14" y="42" width="110" height="86" rx="4" stroke-dasharray="4 3" style="stroke:var(--border);fill:var(--surface)" />
+              <text x="69" y="78" text-anchor="middle" font-family="JetBrains Mono" font-size="8.5" style="fill:var(--muted)">.NET 4.8</text>
+              <text x="69" y="94" text-anchor="middle" font-family="JetBrains Mono" font-size="7.5" style="fill:var(--dim)">LEGACY WCF</text>
+              <path d="M124 85 H166" stroke-width="1.5" style="stroke:var(--accent)" />
+              <polygon points="166,81 174,85 166,89" style="fill:var(--accent)" />
+              <rect x="176" y="34" width="116" height="102" rx="4" style="stroke:var(--accent);fill:var(--accent-soft)" />
+              <text x="234" y="72" text-anchor="middle" font-family="JetBrains Mono" font-size="9" font-weight="600" style="fill:var(--ink)">.NET CORE 6</text>
+              <text x="234" y="90" text-anchor="middle" font-family="JetBrains Mono" font-size="7.5" style="fill:var(--ink)">SIGNALR HUBS</text>
+              <text x="234" y="106" text-anchor="middle" font-family="JetBrains Mono" font-size="7" style="fill:var(--muted)">SQL SERVER</text>
+              <path d="M292 85 H322" stroke-width="1.5" style="stroke:var(--border-strong)" />
+              <rect x="324" y="46" width="82" height="78" rx="4" style="stroke:var(--border-strong);fill:var(--surface)" />
+              <text x="365" y="82" text-anchor="middle" font-family="JetBrains Mono" font-size="8" style="fill:var(--ink)">AZURE CI</text>
+              <text x="365" y="97" text-anchor="middle" font-family="JetBrains Mono" font-size="7" style="fill:var(--green)">AUTOMATED</text>
             </svg>
           </div>
           <div class="project-body">
@@ -2021,31 +2080,31 @@
         </article>
 
         <!-- Card 03: Clothing Devta -->
-        <article class="project-card" data-categories="product fullstack">
+        <article class="project-card" data-categories="product">
           <div class="project-visual">
-            <span class="visual-tag">CLOTHINGDEVTA.COM · 2025</span>
+            <span class="visual-tag">D2C · AI TRY-ON · 2025</span>
             <svg viewBox="0 0 420 170" fill="none" aria-label="Clothing Devta Commerce & AI Pipeline">
-              <rect x="14" y="24" width="118" height="122" rx="4" stroke="var(--border-strong)" fill="var(--surface)" />
-              <text x="73" y="46" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono" font-size="8" font-weight="600">STOREFRONT</text>
-              <path d="M55 68 L73 60 L91 68 L87 102 H59 Z" stroke="var(--accent)" stroke-width="1.3" fill="var(--accent-soft)" />
-              <text x="73" y="128" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono" font-size="7.5">SHOPIFY API</text>
-              <path d="M132 85 H168" stroke="var(--border-strong)" stroke-dasharray="3 3" />
-              <rect x="170" y="30" width="114" height="46" rx="3" stroke="var(--accent)" fill="var(--surface)" />
-              <text x="227" y="51" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono" font-size="8">AI TRY-ON</text>
-              <text x="227" y="64" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono" font-size="7">MOCKUP GEN</text>
-              <rect x="170" y="94" width="114" height="46" rx="3" stroke="var(--border-strong)" fill="var(--surface)" />
-              <text x="227" y="115" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono" font-size="8">CHECKOUT</text>
-              <text x="227" y="128" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono" font-size="7">RAZORPAY · PAYTM</text>
-              <path d="M284 53 H310 V85 H328 M284 117 H310 V85" stroke="var(--border-strong)" />
-              <rect x="330" y="58" width="76" height="54" rx="3" stroke="var(--border-strong)" fill="var(--surface)" />
-              <text x="368" y="82" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono" font-size="8">VERCEL</text>
-              <text x="368" y="96" text-anchor="middle" fill="var(--green)" font-family="JetBrains Mono" font-size="7">EDGE API</text>
+              <rect x="14" y="24" width="118" height="122" rx="4" style="stroke:var(--border-strong);fill:var(--surface)" />
+              <text x="73" y="46" text-anchor="middle" font-family="JetBrains Mono" font-size="8" font-weight="600" style="fill:var(--ink)">STOREFRONT</text>
+              <path d="M55 68 L73 60 L91 68 L87 102 H59 Z" stroke-width="1.3" style="stroke:var(--accent);fill:var(--accent-soft)" />
+              <text x="73" y="128" text-anchor="middle" font-family="JetBrains Mono" font-size="7.5" style="fill:var(--muted)">SHOPIFY API</text>
+              <path d="M132 85 H168" stroke-dasharray="3 3" style="stroke:var(--border-strong)" />
+              <rect x="170" y="30" width="114" height="46" rx="3" style="stroke:var(--accent);fill:var(--surface)" />
+              <text x="227" y="51" text-anchor="middle" font-family="JetBrains Mono" font-size="8" style="fill:var(--ink)">AI TRY-ON</text>
+              <text x="227" y="64" text-anchor="middle" font-family="JetBrains Mono" font-size="7" style="fill:var(--muted)">MOCKUP GEN</text>
+              <rect x="170" y="94" width="114" height="46" rx="3" style="stroke:var(--border-strong);fill:var(--surface)" />
+              <text x="227" y="115" text-anchor="middle" font-family="JetBrains Mono" font-size="8" style="fill:var(--ink)">CHECKOUT</text>
+              <text x="227" y="128" text-anchor="middle" font-family="JetBrains Mono" font-size="7" style="fill:var(--muted)">RAZORPAY · PAYTM</text>
+              <path d="M284 53 H310 V85 H328 M284 117 H310 V85" style="stroke:var(--border-strong)" />
+              <rect x="330" y="58" width="76" height="54" rx="3" style="stroke:var(--border-strong);fill:var(--surface)" />
+              <text x="368" y="82" text-anchor="middle" font-family="JetBrains Mono" font-size="8" style="fill:var(--ink)">VERCEL</text>
+              <text x="368" y="96" text-anchor="middle" font-family="JetBrains Mono" font-size="7" style="fill:var(--green)">EDGE API</text>
             </svg>
           </div>
           <div class="project-body">
             <div>
               <div class="project-meta">
-                <span class="project-num">03 / PRODUCT &amp; FULLSTACK</span>
+                <span class="project-num">03 / PRODUCT &amp; FULL STACK</span>
                 <span>D2C &amp; AI</span>
               </div>
               <h3 class="project-title">Clothing Devta — Headless E-Commerce &amp; AI Try-On Platform</h3>
@@ -2066,41 +2125,91 @@
           </div>
         </article>
 
-        <!-- Card 04: DevCache & Connectify -->
-        <article class="project-card" data-categories="product fullstack">
+        <!-- Card 04: DevCache -->
+        <article class="project-card" data-categories="product">
           <div class="project-visual">
-            <span class="visual-tag">TYPESCRIPT · SUPABASE · SQL</span>
-            <svg viewBox="0 0 420 170" fill="none" aria-label="DevCache and Connectify Architecture">
-              <circle cx="84" cy="85" r="34" stroke="var(--accent)" fill="var(--accent-soft)" />
-              <text x="84" y="82" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono" font-size="8.5" font-weight="600">DEVCACHE</text>
-              <text x="84" y="95" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono" font-size="7">LOCAL KV</text>
-              <line x1="118" y1="85" x2="178" y2="52" stroke="var(--border-strong)" />
-              <line x1="118" y1="85" x2="178" y2="118" stroke="var(--border-strong)" />
-              <rect x="180" y="32" width="218" height="42" rx="3" stroke="var(--border-strong)" fill="var(--surface)" />
-              <text x="289" y="57" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono" font-size="8.5">CONNECTIFY · REAL-TIME SYNC</text>
-              <rect x="180" y="96" width="218" height="42" rx="3" stroke="var(--border-strong)" fill="var(--surface)" />
-              <text x="289" y="121" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono" font-size="8.5">SUPABASE · SQL · AUTOMATION</text>
+            <span class="visual-tag">NEXT.JS · REACT · TYPESCRIPT</span>
+            <svg viewBox="0 0 420 170" fill="none" aria-label="DevCache Architecture">
+              <circle cx="84" cy="85" r="36" style="stroke:var(--accent);fill:var(--accent-soft)" />
+              <text x="84" y="82" text-anchor="middle" style="fill:var(--ink)" font-family="JetBrains Mono" font-size="8.5" font-weight="600">DEVCACHE</text>
+              <text x="84" y="95" text-anchor="middle" style="fill:var(--muted)" font-family="JetBrains Mono" font-size="7">DEV MEMORY</text>
+              <line x1="120" y1="70" x2="178" y2="45" style="stroke:var(--border-strong)" />
+              <line x1="120" y1="85" x2="178" y2="85" style="stroke:var(--border-strong)" />
+              <line x1="120" y1="100" x2="178" y2="125" style="stroke:var(--border-strong)" />
+              <rect x="180" y="26" width="218" height="38" rx="3" style="stroke:var(--border-strong);fill:var(--surface)" />
+              <text x="289" y="49" text-anchor="middle" style="fill:var(--ink)" font-family="JetBrains Mono" font-size="8.5">SNIPPETS · PROMPTS</text>
+              <rect x="180" y="66" width="218" height="38" rx="3" style="stroke:var(--border-strong);fill:var(--surface)" />
+              <text x="289" y="89" text-anchor="middle" style="fill:var(--ink)" font-family="JetBrains Mono" font-size="8.5">COMMANDS · NOTES · LINKS</text>
+              <rect x="180" y="106" width="218" height="38" rx="3" style="stroke:var(--border-strong);fill:var(--surface)" />
+              <text x="289" y="129" text-anchor="middle" style="fill:var(--ink)" font-family="JetBrains Mono" font-size="8.5">COLLECTIONS · CMD+K SEARCH</text>
             </svg>
           </div>
           <div class="project-body">
             <div>
               <div class="project-meta">
-                <span class="project-num">04 / PRODUCT &amp; FULLSTACK</span>
+                <span class="project-num">04 / PRODUCT &amp; FULL STACK</span>
                 <span>DEVELOPER TOOLING</span>
               </div>
-              <h3 class="project-title">DevCache &amp; Connectify — Developer Tooling &amp; Real-Time Apps</h3>
+              <h3 class="project-title">DevCache — Developer Knowledge Base</h3>
               <p class="project-desc">
-                Open-source developer utilities and real-time fullstack primitives engineered with TypeScript, React, Supabase, and SQL—focused on instant local cache hydration and automated workflows.
+                Open-source home for the things developers keep re-Googling: snippets, prompts, commands, notes and links, organised in collections with a Monaco editor and Cmd+K search. Built with React, Next.js and TypeScript.
               </p>
             </div>
             <div class="project-footer">
               <div class="tag-list">
-                <span class="tech-tag">TypeScript</span>
+                <span class="tech-tag">Next.js</span>
                 <span class="tech-tag">React</span>
-                <span class="tech-tag">Supabase</span>
-                <span class="tech-tag">SQL</span>
+                <span class="tech-tag">TypeScript</span>
               </div>
-              <button class="inspect-btn" data-case="devcache" type="button">Inspect Architecture →</button>
+              <div class="card-actions">
+                <a class="repo-link" href="https://github.com/PriyanshTri/devcache" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                <button class="inspect-btn" data-case="devcache" type="button">Inspect Architecture →</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 05: Connectify -->
+        <article class="project-card" data-categories="product">
+          <div class="project-visual">
+            <span class="visual-tag">REACT · NODE · MONGODB</span>
+            <svg viewBox="0 0 420 170" fill="none" aria-label="Connectify Real-Time Architecture">
+              <rect x="14" y="30" width="110" height="44" rx="3" style="stroke:var(--border-strong);fill:var(--surface)" />
+              <text x="69" y="56" text-anchor="middle" style="fill:var(--ink)" font-family="JetBrains Mono" font-size="8.5">CLIENT A</text>
+              <rect x="14" y="96" width="110" height="44" rx="3" style="stroke:var(--border-strong);fill:var(--surface)" />
+              <text x="69" y="122" text-anchor="middle" style="fill:var(--ink)" font-family="JetBrains Mono" font-size="8.5">CLIENT B</text>
+              <path d="M124 52 H176 M124 118 H176" style="stroke:var(--accent)" stroke-dasharray="4 3" />
+              <rect x="178" y="52" width="110" height="66" rx="3" style="stroke:var(--accent);fill:var(--accent-soft)" />
+              <text x="233" y="82" text-anchor="middle" style="fill:var(--ink)" font-family="JetBrains Mono" font-size="8.5" font-weight="600">SOCKET HUB</text>
+              <text x="233" y="97" text-anchor="middle" style="fill:var(--muted)" font-family="JetBrains Mono" font-size="7">REAL-TIME EVENTS</text>
+              <path d="M288 85 H322" style="stroke:var(--border-strong)" />
+              <rect x="324" y="58" width="82" height="54" rx="3" style="stroke:var(--border-strong);fill:var(--surface)" />
+              <text x="365" y="82" text-anchor="middle" style="fill:var(--ink)" font-family="JetBrains Mono" font-size="8">MONGODB</text>
+              <text x="365" y="96" text-anchor="middle" style="fill:var(--muted)" font-family="JetBrains Mono" font-size="7">NODE API</text>
+            </svg>
+          </div>
+          <div class="project-body">
+            <div>
+              <div class="project-meta">
+                <span class="project-num">05 / PRODUCT &amp; FULL STACK</span>
+                <span>REAL-TIME APP</span>
+              </div>
+              <h3 class="project-title">Connectify — Real-Time Web App</h3>
+              <p class="project-desc">
+                Open-source real-time application with a React front end and a Node.js / MongoDB back end, built around live socket events and instant state sync between connected clients.
+              </p>
+            </div>
+            <div class="project-footer">
+              <div class="tag-list">
+                <span class="tech-tag">React</span>
+                <span class="tech-tag">Node.js</span>
+                <span class="tech-tag">MongoDB</span>
+                <span class="tech-tag">WebSockets</span>
+              </div>
+              <div class="card-actions">
+                <a class="repo-link" href="https://github.com/PriyanshTri/connectify" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                <button class="inspect-btn" data-case="connectify" type="button">Inspect Architecture →</button>
+              </div>
             </div>
           </div>
         </article>
@@ -2166,17 +2275,19 @@
       <div class="ledger-list">
         <article class="ledger-entry">
           <div>
-            <div class="ledger-period">2022 — 2026</div>
-            <span class="ledger-badge">4 YEARS · FINTECH</span>
+            <div class="ledger-period">2023 — PRESENT</div>
+            <span class="ledger-badge">3+ YEARS · FINTECH</span>
           </div>
           <div>
-            <h3 class="ledger-role">Fullstack Software Engineer</h3>
+            <h3 class="ledger-role">Full Stack Engineer</h3>
             <div class="ledger-org">Nirvana Solutions India Pvt. Ltd. · Gurugram</div>
             <ul class="ledger-points">
-              <li>Built reusable React, TypeScript, Redux, and AG Grid Enterprise interfaces for high-frequency institutional financial workflows.</li>
-              <li>Architected multi-window OpenFin and FDC3 desktop interoperability enabling real-time context broadcasting across trading modules.</li>
-              <li>Refactored legacy .NET Framework 4.8 WCF services to .NET Core 6 and SignalR, improving connection resilience and throughput.</li>
-              <li>Managed relational SQL Server schemas and migrated CI/CD build pipelines to Azure DevOps.</li>
+              <li>Joined as an intern (Jan–Jun 2023); full-time Full Stack Engineer since Jul 2023 — 3 years 11 months total at Nirvana.</li>
+              <li>Built multi-window OpenFin/FDC3 trading workspaces used by 50+ traders, with React, TypeScript, Redux and AG Grid Enterprise.</li>
+              <li>Migrated data grids from AG Grid to Infragistics, improving render performance by 35%.</li>
+              <li>Refactored legacy .NET Framework 4.8 WCF services to .NET Core 6 and SignalR; SQL Server schemas for financial workloads.</li>
+              <li>Built diagnostics tooling that cut support resolution time by 50%.</li>
+              <li>600+ Jest / React Testing Library tests at 85% line coverage; migrated CI/CD to Azure DevOps and cut build times by 40%.</li>
             </ul>
           </div>
         </article>
@@ -2188,7 +2299,7 @@
           </div>
           <div>
             <h3 class="ledger-role">Founder &amp; Lead Engineer</h3>
-            <div class="ledger-org">Clothing Devta · clothingdevta.com</div>
+            <div class="ledger-org">Clothing Devta · D2C Streetwear Brand</div>
             <ul class="ledger-points">
               <li>Engineered custom streetwear e-commerce storefront integrating Shopify Storefront APIs with Razorpay and Paytm payment gateways.</li>
               <li>Built AI garment mockup generation and virtual try-on pipelines, migrating API routing to Vercel for sub-second edge responses.</li>
@@ -2198,14 +2309,14 @@
 
         <article class="ledger-entry">
           <div>
-            <div class="ledger-period">2018 — 2022</div>
+            <div class="ledger-period">2019 — 2023</div>
             <span class="ledger-badge">B.TECH · CS</span>
           </div>
           <div>
             <h3 class="ledger-role">B.Tech in Computer Science</h3>
-            <div class="ledger-org">GLA University</div>
+            <div class="ledger-org">GLA University · CGPA 8.08</div>
             <ul class="ledger-points">
-              <li>Core focus on algorithms, data structures, relational database systems, and fullstack software engineering.</li>
+              <li>Core focus on algorithms, data structures, relational database systems, and full stack software engineering.</li>
             </ul>
           </div>
         </article>
@@ -2217,11 +2328,11 @@
       <div class="crosshair-tl" aria-hidden="true"></div>
       <div class="crosshair-tr" aria-hidden="true"></div>
 
-      <div class="section-eyebrow">05 / INITIATE CONTACT</div>
+      <div class="section-eyebrow">05 / GET IN TOUCH</div>
 
       <div class="contact-grid">
         <div>
-          <h2 class="contact-lead">Available for Senior Fullstack &amp; Product Engineering roles.</h2>
+          <h2 class="contact-lead">Available for Full Stack &amp; Product Engineering roles.</h2>
           <p class="contact-copy">
             Open to high-impact teams building financial platforms, developer tools, or modern web products. Based in Gurugram, India — working globally.
           </p>
@@ -2230,7 +2341,7 @@
             <div class="channel-row">
               <div>
                 <div class="channel-key">DIRECT EMAIL</div>
-                <div class="channel-val" id="contact-email-display">priyanshtripathi007@gmail.com</div>
+                <a class="channel-val" id="contact-email-display" href="mailto:priyanshtripathi007@gmail.com">priyanshtripathi007@gmail.com</a>
               </div>
               <button id="copy-email-btn" class="copy-mini-btn" type="button">Copy Email</button>
             </div>
@@ -2243,6 +2354,7 @@
               <span class="channel-val">linkedin.com/in/PriyanshTri ↗</span>
             </a>
           </div>
+          <p class="contact-note">Usually replies within a day · IST (UTC+5:30)</p>
         </div>
 
         <!-- Query Form Container -->
@@ -2716,7 +2828,7 @@
         var labels = {
           all: 'All',
           systems: 'FinTech & Systems',
-          product: 'Product & Fullstack',
+          product: 'Product & Full Stack',
           backend: 'Backend & Infra'
         };
 
@@ -2776,16 +2888,17 @@
             code: 'ARCHITECTURE / 01 · FINTECH & SYSTEMS',
             title: 'Financial Desktop Interop Suite',
             metrics: [
+              { val: '50+', lbl: 'Traders on Workspaces' },
               { val: '< 1ms', lbl: 'FDC3 Context Sync' },
-              { val: '60 FPS', lbl: 'AG Grid Tick Rate' },
-              { val: 'Multi-Win', lbl: 'OpenFin Workspace' }
+              { val: '+35%', lbl: 'Grid Render (Infragistics)' }
             ],
             problem: 'Institutional traders operated across fragmented desktop windows, manually re-typing symbols between blotters, risk views, and order tickets while suffering UI freezes during market-open bursts.',
-            diagram: '<svg viewBox="0 0 520 110" fill="none"><rect x="10" y="20" width="135" height="70" rx="3" stroke="var(--border-strong)" fill="var(--bg)"/><text x="77" y="52" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono" font-size="9">OPENFIN + REACT</text><text x="77" y="68" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono" font-size="7.5">AG GRID · REDUX</text><path d="M145 55 H195" stroke="var(--accent)" stroke-width="1.5"/><rect x="195" y="26" width="130" height="58" rx="3" stroke="var(--accent)" fill="var(--accent-soft)"/><text x="260" y="58" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono" font-size="9">FDC3 BUS</text><path d="M325 55 H375" stroke="var(--accent)" stroke-width="1.5"/><rect x="375" y="20" width="135" height="70" rx="3" stroke="var(--border-strong)" fill="var(--bg)"/><text x="442" y="52" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono" font-size="9">ORDER / RISK</text><text x="442" y="68" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono" font-size="7.5">C# .NET BACKEND</text></svg>',
+            diagram: '<svg viewBox="0 0 520 110" fill="none"><rect x="10" y="20" width="135" height="70" rx="3" style="stroke:var(--border-strong);fill:var(--bg)" /><text x="77" y="52" text-anchor="middle" font-family="JetBrains Mono" font-size="9" style="fill:var(--ink)">OPENFIN + REACT</text><text x="77" y="68" text-anchor="middle" font-family="JetBrains Mono" font-size="7.5" style="fill:var(--muted)">AG GRID · REDUX</text><path d="M145 55 H195" stroke-width="1.5" style="stroke:var(--accent)" /><rect x="195" y="26" width="130" height="58" rx="3" style="stroke:var(--accent);fill:var(--accent-soft)" /><text x="260" y="58" text-anchor="middle" font-family="JetBrains Mono" font-size="9" style="fill:var(--ink)">FDC3 BUS</text><path d="M325 55 H375" stroke-width="1.5" style="stroke:var(--accent)" /><rect x="375" y="20" width="135" height="70" rx="3" style="stroke:var(--border-strong);fill:var(--bg)" /><text x="442" y="52" text-anchor="middle" font-family="JetBrains Mono" font-size="9" style="fill:var(--ink)">ORDER / RISK</text><text x="442" y="68" text-anchor="middle" font-family="JetBrains Mono" font-size="7.5" style="fill:var(--muted)">C# .NET BACKEND</text></svg>',
             decisions: [
               'Standardized cross-window messaging on FDC3 color channels inside OpenFin so selecting a ticker syncs all linked modules instantly.',
               'Routed live market ticks directly into AG Grid applyTransactionAsync batches to bypass React reconciliation overhead.',
-              'Enforced strict TypeScript contracts for FDC3 context payloads and Redux state slices.'
+              'Enforced strict TypeScript contracts for FDC3 context payloads and Redux state slices.',
+              'Migrated grids from AG Grid to Infragistics for a 35% render improvement; 600+ Jest/RTL tests at 85% line coverage guard the UI.'
             ],
             stack: ['OpenFin', 'FDC3', 'React', 'TypeScript', 'Redux', 'AG Grid Enterprise', 'C# .NET']
           },
@@ -2798,7 +2911,7 @@
               { val: 'Azure CI', lbl: 'Automated Builds' }
             ],
             problem: 'Legacy .NET Framework 4.8 duplex WCF services suffered from brittle callback channels, Windows-only hosting constraints, and slow manual release cycles.',
-            diagram: '<svg viewBox="0 0 520 110" fill="none"><rect x="10" y="24" width="125" height="62" rx="3" stroke="var(--border)" stroke-dasharray="4 3" fill="var(--bg)"/><text x="72" y="58" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono" font-size="9">.NET 4.8 WCF</text><path d="M135 55 H190" stroke="var(--accent)" stroke-width="1.5"/><rect x="190" y="20" width="140" height="70" rx="3" stroke="var(--accent)" fill="var(--accent-soft)"/><text x="260" y="52" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono" font-size="9">.NET CORE 6</text><text x="260" y="68" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono" font-size="7.5">SIGNALR · SQL</text><path d="M330 55 H380" stroke="var(--accent)" stroke-width="1.5"/><rect x="380" y="24" width="130" height="62" rx="3" stroke="var(--border-strong)" fill="var(--bg)"/><text x="445" y="58" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono" font-size="9">AZURE DEVOPS CI</text></svg>',
+            diagram: '<svg viewBox="0 0 520 110" fill="none"><rect x="10" y="24" width="125" height="62" rx="3" stroke-dasharray="4 3" style="stroke:var(--border);fill:var(--bg)" /><text x="72" y="58" text-anchor="middle" font-family="JetBrains Mono" font-size="9" style="fill:var(--muted)">.NET 4.8 WCF</text><path d="M135 55 H190" stroke-width="1.5" style="stroke:var(--accent)" /><rect x="190" y="20" width="140" height="70" rx="3" style="stroke:var(--accent);fill:var(--accent-soft)" /><text x="260" y="52" text-anchor="middle" font-family="JetBrains Mono" font-size="9" style="fill:var(--ink)">.NET CORE 6</text><text x="260" y="68" text-anchor="middle" font-family="JetBrains Mono" font-size="7.5" style="fill:var(--ink)">SIGNALR · SQL</text><path d="M330 55 H380" stroke-width="1.5" style="stroke:var(--accent)" /><rect x="380" y="24" width="130" height="62" rx="3" style="stroke:var(--border-strong);fill:var(--bg)" /><text x="445" y="58" text-anchor="middle" font-family="JetBrains Mono" font-size="9" style="fill:var(--ink)">AZURE DEVOPS CI</text></svg>',
             decisions: [
               'Executed a strangler-fig migration from .NET Framework 4.8 WCF to .NET Core 6 REST & SignalR hubs with contract parity tests.',
               'Optimized SQL Server stored procedures and indexing for high-concurrency read/write financial workloads.',
@@ -2807,7 +2920,7 @@
             stack: ['C# .NET Core 6', 'SignalR', 'WCF Modernization', 'SQL Server', 'Azure DevOps CI']
           },
           devta: {
-            code: 'ARCHITECTURE / 03 · PRODUCT & FULLSTACK',
+            code: 'ARCHITECTURE / 03 · PRODUCT & FULL STACK',
             title: 'Clothing Devta — Headless E-Commerce & AI Try-On Platform',
             metrics: [
               { val: 'Vercel', lbl: 'Edge Hosting' },
@@ -2815,7 +2928,7 @@
               { val: 'AI Gen', lbl: 'Virtual Try-On' }
             ],
             problem: 'Needed a fast, brand-owned streetwear storefront with reliable Indian payment gateway verification (Razorpay & Paytm) and custom AI visual try-on capabilities.',
-            diagram: '<svg viewBox="0 0 520 110" fill="none"><rect x="10" y="20" width="135" height="70" rx="3" stroke="var(--border-strong)" fill="var(--bg)"/><text x="77" y="52" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono" font-size="9">REACT STOREFRONT</text><text x="77" y="68" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono" font-size="7.5">VERCEL EDGE</text><path d="M145 55 H195" stroke="var(--accent)" stroke-width="1.5"/><rect x="195" y="20" width="130" height="70" rx="3" stroke="var(--accent)" fill="var(--accent-soft)"/><text x="260" y="52" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono" font-size="9">API ROUTES</text><text x="260" y="68" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono" font-size="7.5">RAZORPAY · PAYTM</text><path d="M325 55 H375" stroke="var(--accent)" stroke-width="1.5"/><rect x="375" y="20" width="135" height="70" rx="3" stroke="var(--border-strong)" fill="var(--bg)"/><text x="442" y="52" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono" font-size="9">SHOPIFY + AI</text><text x="442" y="68" text-anchor="middle" fill="var(--muted)" font-family="JetBrains Mono" font-size="7.5">TRY-ON PIPELINE</text></svg>',
+            diagram: '<svg viewBox="0 0 520 110" fill="none"><rect x="10" y="20" width="135" height="70" rx="3" style="stroke:var(--border-strong);fill:var(--bg)" /><text x="77" y="52" text-anchor="middle" font-family="JetBrains Mono" font-size="9" style="fill:var(--ink)">REACT STOREFRONT</text><text x="77" y="68" text-anchor="middle" font-family="JetBrains Mono" font-size="7.5" style="fill:var(--muted)">VERCEL EDGE</text><path d="M145 55 H195" stroke-width="1.5" style="stroke:var(--accent)" /><rect x="195" y="20" width="130" height="70" rx="3" style="stroke:var(--accent);fill:var(--accent-soft)" /><text x="260" y="52" text-anchor="middle" font-family="JetBrains Mono" font-size="9" style="fill:var(--ink)">API ROUTES</text><text x="260" y="68" text-anchor="middle" font-family="JetBrains Mono" font-size="7.5" style="fill:var(--ink)">RAZORPAY · PAYTM</text><path d="M325 55 H375" stroke-width="1.5" style="stroke:var(--accent)" /><rect x="375" y="20" width="135" height="70" rx="3" style="stroke:var(--border-strong);fill:var(--bg)" /><text x="442" y="52" text-anchor="middle" font-family="JetBrains Mono" font-size="9" style="fill:var(--ink)">SHOPIFY + AI</text><text x="442" y="68" text-anchor="middle" font-family="JetBrains Mono" font-size="7.5" style="fill:var(--muted)">TRY-ON PIPELINE</text></svg>',
             decisions: [
               'Decoupled storefront UX from Shopify inventory via Storefront APIs deployed on Vercel.',
               'Implemented server-side HMAC signature verification for Razorpay and Paytm checkout webhooks.',
@@ -2824,20 +2937,40 @@
             stack: ['React', 'Vercel', 'Shopify API', 'Razorpay', 'Paytm', 'AI Mockup Pipelines']
           },
           devcache: {
-            code: 'ARCHITECTURE / 04 · PRODUCT & FULLSTACK',
-            title: 'DevCache & Connectify — Developer Tooling & Real-Time Apps',
+            code: 'ARCHITECTURE / 04 · PRODUCT & FULL STACK',
+            title: 'DevCache — Developer Knowledge Base',
             metrics: [
-              { val: '0ms UI', lbl: 'Optimistic Cache' },
-              { val: 'Supabase', lbl: 'Realtime & SQL' },
-              { val: 'TypeScript', lbl: 'End-to-End Types' }
+              { val: 'Next.js', lbl: 'React Framework' },
+              { val: 'Cmd+K', lbl: 'Instant Search' },
+              { val: 'Open Source', lbl: 'On GitHub' }
             ],
-            problem: 'Built clean reference architectures for instant local developer caching (DevCache) and real-time networking primitives (Connectify) without heavy framework lock-in.',
-            diagram: '<svg viewBox="0 0 520 110" fill="none"><rect x="10" y="24" width="135" height="62" rx="3" stroke="var(--border-strong)" fill="var(--bg)"/><text x="77" y="58" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono" font-size="9">REACT + TS</text><path d="M145 55 H195" stroke="var(--accent)" stroke-width="1.5"/><rect x="195" y="24" width="130" height="62" rx="3" stroke="var(--accent)" fill="var(--accent-soft)"/><text x="260" y="58" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono" font-size="9">LOCAL CACHE</text><path d="M325 55 H375" stroke="var(--accent)" stroke-width="1.5"/><rect x="375" y="24" width="135" height="62" rx="3" stroke="var(--border-strong)" fill="var(--bg)"/><text x="442" y="58" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono" font-size="9">SUPABASE / SQL</text></svg>',
+            problem: 'Snippets, prompts, commands and useful links end up scattered across chats, notes apps and browser tabs — impossible to find again when they are actually needed.',
+            diagram: '<svg viewBox="0 0 520 110" fill="none"><rect x="10" y="24" width="135" height="62" rx="3" style="stroke:var(--border-strong);fill:var(--bg)"/><text x="77" y="52" text-anchor="middle" style="fill:var(--ink)" font-family="JetBrains Mono" font-size="9">REACT + NEXT.JS</text><text x="77" y="68" text-anchor="middle" style="fill:var(--muted)" font-family="JetBrains Mono" font-size="7.5">MONACO EDITOR</text><path d="M145 55 H195" style="stroke:var(--accent)" stroke-width="1.5"/><rect x="195" y="24" width="130" height="62" rx="3" style="stroke:var(--accent);fill:var(--accent-soft)"/><text x="260" y="52" text-anchor="middle" style="fill:var(--ink)" font-family="JetBrains Mono" font-size="9">COLLECTIONS</text><text x="260" y="68" text-anchor="middle" style="fill:var(--ink)" font-family="JetBrains Mono" font-size="7.5">CMD+K SEARCH</text><path d="M325 55 H375" style="stroke:var(--accent)" stroke-width="1.5"/><rect x="375" y="24" width="135" height="62" rx="3" style="stroke:var(--border-strong);fill:var(--bg)"/><text x="442" y="58" text-anchor="middle" style="fill:var(--ink)" font-family="JetBrains Mono" font-size="9">TYPESCRIPT</text></svg>',
             decisions: [
-              'Keyboard-first developer UX with optimistic local KV cache hydration for immediate interaction feedback.',
-              'Shared TypeScript schemas across client state, automated workflows, and relational SQL tables.'
+              'One searchable home for snippets, prompts, commands, notes and links, organised into collections.',
+              'Keyboard-first UX: Cmd+K to find anything, Monaco editor for code.',
+              'Built end-to-end with React, Next.js and TypeScript; source is public on GitHub.'
             ],
-            stack: ['TypeScript', 'React', 'Supabase', 'SQL', 'Automated Workflows']
+            stack: ['Next.js', 'React', 'TypeScript', 'Monaco Editor'],
+            link: { href: 'https://github.com/PriyanshTri/devcache', label: 'View on GitHub ↗' }
+          },
+          connectify: {
+            code: 'ARCHITECTURE / 05 · PRODUCT & FULL STACK',
+            title: 'Connectify — Real-Time Web App',
+            metrics: [
+              { val: 'Real-Time', lbl: 'Socket Events' },
+              { val: 'MongoDB', lbl: 'Data Layer' },
+              { val: 'Open Source', lbl: 'On GitHub' }
+            ],
+            problem: 'Keeping every connected client in sync without page refreshes — state changes have to reach all users the moment they happen.',
+            diagram: '<svg viewBox="0 0 520 110" fill="none"><rect x="10" y="24" width="135" height="62" rx="3" style="stroke:var(--border-strong);fill:var(--bg)"/><text x="77" y="58" text-anchor="middle" style="fill:var(--ink)" font-family="JetBrains Mono" font-size="9">REACT CLIENTS</text><path d="M145 55 H195" style="stroke:var(--accent)" stroke-width="1.5"/><rect x="195" y="24" width="130" height="62" rx="3" style="stroke:var(--accent);fill:var(--accent-soft)"/><text x="260" y="52" text-anchor="middle" style="fill:var(--ink)" font-family="JetBrains Mono" font-size="9">SOCKET HUB</text><text x="260" y="68" text-anchor="middle" style="fill:var(--ink)" font-family="JetBrains Mono" font-size="7.5">NODE.JS API</text><path d="M325 55 H375" style="stroke:var(--accent)" stroke-width="1.5"/><rect x="375" y="24" width="135" height="62" rx="3" style="stroke:var(--border-strong);fill:var(--bg)"/><text x="442" y="58" text-anchor="middle" style="fill:var(--ink)" font-family="JetBrains Mono" font-size="9">MONGODB</text></svg>',
+            decisions: [
+              'Live socket events push state changes to every connected client instantly.',
+              'React front end with a Node.js / MongoDB back end, kept as separate front-end and back-end packages.',
+              'Source is public on GitHub.'
+            ],
+            stack: ['React', 'Node.js', 'MongoDB', 'WebSockets'],
+            link: { href: 'https://github.com/PriyanshTri/connectify', label: 'View on GitHub ↗' }
           }
         };
 
@@ -2867,7 +3000,8 @@
             '<div class="drawer-sec-label">KEY ENGINEERING DECISIONS</div>' +
             '<ul class="drawer-list">' + cs.decisions.map(function (d) { return '<li>' + d + '</li>'; }).join('') + '</ul>' +
             '<div class="drawer-sec-label">TECH STACK</div>' +
-            '<div class="tag-list">' + cs.stack.map(function (t) { return '<span class="tech-tag">' + t + '</span>'; }).join('') + '</div>';
+            '<div class="tag-list">' + cs.stack.map(function (t) { return '<span class="tech-tag">' + t + '</span>'; }).join('') + '</div>' +
+            (cs.link ? '<div class="drawer-sec-label">SOURCE</div><a class="repo-link" href="' + cs.link.href + '" target="_blank" rel="noopener noreferrer">' + cs.link.label + '</a>' : '');
 
           drawerBackdrop.classList.add('is-open');
           drawerPanel.classList.add('is-open');
@@ -2934,7 +3068,7 @@
               { name: 'C# / .NET Core 6', cat: 'Runtime', note: 'Refactored legacy .NET 4.8 services to modern high-throughput .NET Core APIs.' },
               { name: 'SQL Server', cat: 'Database', note: 'Schema design, query optimization, and transactional financial data modeling.' },
               { name: 'REST & Webhooks', cat: 'APIs', note: 'HMAC-verified payment webhooks (Razorpay, Paytm) and clean API boundaries.' },
-              { name: 'Supabase / Postgres', cat: 'Cloud DB', note: 'Realtime subscriptions, row-level security, and rapid fullstack persistence.' }
+              { name: 'Supabase / Postgres', cat: 'Cloud DB', note: 'Realtime subscriptions, row-level security, and rapid full stack persistence.' }
             ]
           },
           infra: {
